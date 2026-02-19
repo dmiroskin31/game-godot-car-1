@@ -1,0 +1,62 @@
+[gd_scene load_steps=5 format=3 uid="uid://cpcjy2sud0rgd"]
+
+[ext_resource type="Script" path="res://assets/scripts/ui/start_screen.gd" id="1_yy7ls"]
+[ext_resource type="FontFile" uid="uid://bbd3nlcysowp0" path="res://assets/fonts/fredoka_semibold.ttf" id="2_mhpug"]
+[ext_resource type="Script" path="res://assets/scripts/ui/start_screen_text.gd" id="3_qrvm0"]
+
+[sub_resource type="Theme" id="Theme_h3r3c"]
+default_font = ExtResource("2_mhpug")
+
+[node name="StartScreen" type="Control" groups=["@StartScreen"]]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yy7ls")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 9.453
+anchor_right = 0.5
+anchor_bottom = 9.453
+offset_left = -401.0
+offset_top = -190.12
+offset_right = 401.0
+offset_bottom = -125.12
+grow_horizontal = 2
+grow_vertical = 0
+theme = SubResource("Theme_h3r3c")
+bbcode_enabled = true
+text = "[font_size=40][center][wave amp=30.0 freq=5.0 connected=1][outline_size=10]Click To Start[/outline_size][/wave][/center][/font_size]"
+script = ExtResource("3_qrvm0")
+pc_text = "[font_size=40][center][wave amp=30.0 freq=5.0 connected=1][outline_size=10]Click To Start[/outline_size][/wave][/center][/font_size]"
+mobile_text = "[font_size=40][center][wave amp=30.0 freq=5.0 connected=1][outline_size=10]Swipe To Start[/outline_size][/wave][/center][/font_size]"
+
+[node name="StartLevelButton" type="Button" parent="."]
+modulate = Color(1, 1, 1, 0)
+z_index = -10
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -687.5
+offset_top = -384.5
+offset_right = 687.5
+offset_bottom = 384.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="pressed" from="StartLevelButton" to="." method="_on_start_level_button_pressed"]

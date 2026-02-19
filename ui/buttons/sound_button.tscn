@@ -1,0 +1,41 @@
+[gd_scene load_steps=10 format=3 uid="uid://bdt6t5umso5v2"]
+
+[ext_resource type="Texture2D" uid="uid://ba4r2vbfv7aw1" path="res://assets/sprites/ui_atlas.png" id="1_14400"]
+[ext_resource type="Script" path="res://assets/scripts/ui/buttons/sound_button.gd" id="3_tuest"]
+[ext_resource type="PackedScene" uid="uid://cla1wjefiwdit" path="res://scenes/components/button_scale_component.tscn" id="4_hvowt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4m1g3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_86m8f"]
+atlas = ExtResource("1_14400")
+region = Rect2(211, 77, 66, 66)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fee8w"]
+content_margin_bottom = 6.0
+texture = SubResource("AtlasTexture_86m8f")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h045g"]
+content_margin_bottom = 6.0
+texture = SubResource("AtlasTexture_86m8f")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y0w3t"]
+content_margin_bottom = 6.0
+texture = SubResource("AtlasTexture_86m8f")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6kva2"]
+atlas = ExtResource("1_14400")
+region = Rect2(444, 32, 48, 45)
+
+[node name="SoundButton" type="Button"]
+custom_minimum_size = Vector2(64, 64)
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4m1g3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_fee8w")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_h045g")
+theme_override_styles/normal = SubResource("StyleBoxTexture_y0w3t")
+icon = SubResource("AtlasTexture_6kva2")
+icon_alignment = 1
+script = ExtResource("3_tuest")
+
+[node name="ButtonScaleComponent" parent="." instance=ExtResource("4_hvowt")]
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

@@ -1,0 +1,296 @@
+[gd_scene load_steps=12 format=3 uid="uid://l511mk8t3f5h"]
+
+[ext_resource type="Script" path="res://assets/scripts/ui/tutorial/mobile_step_2.gd" id="1_qd6f0"]
+[ext_resource type="Texture2D" uid="uid://b1ki5ylex6cq2" path="res://assets/sprites/touch_line.png" id="2_foy8w"]
+[ext_resource type="FontFile" uid="uid://bbd3nlcysowp0" path="res://assets/fonts/fredoka_semibold.ttf" id="3_24ehb"]
+[ext_resource type="Texture2D" uid="uid://ba4r2vbfv7aw1" path="res://assets/sprites/ui_atlas.png" id="3_vqara"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hm4i"]
+atlas = ExtResource("3_vqara")
+region = Rect2(88, 77, 58, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bvx0q"]
+atlas = ExtResource("3_vqara")
+region = Rect2(88, 77, 58, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7h6hc"]
+atlas = ExtResource("3_vqara")
+region = Rect2(313, 342, 130, 130)
+
+[sub_resource type="Animation" id="Animation_5qa7q"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SwipeGesture/HandSprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-168, 59)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SwipeGesture/SwipeLine:points")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [PackedVector2Array()]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SwipeGesture:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("DragGesture:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("DragGesture/HandSprite2:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-168, 59)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("DragGesture/SwipeLine2:points")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [PackedVector2Array(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_bg6c4"]
+resource_name = "drag"
+length = 1.25
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DragGesture:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DragGesture/HandSprite2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8, 1.23333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-322, 53), Vector2(-140, 53), Vector2(-360, -115), Vector2(-360, -115)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DragGesture/SwipeLine2:points")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8, 1.23333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [PackedVector2Array(0, 0, 0, 0), PackedVector2Array(0, 0, 183, 0), PackedVector2Array(0, 0, -42, -169), PackedVector2Array(0, 0, -42, -169)]
+}
+
+[sub_resource type="Animation" id="Animation_kkuah"]
+resource_name = "swipe"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SwipeGesture/HandSprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.533333, 1),
+"transitions": PackedFloat32Array(0.5, 1, 1),
+"update": 0,
+"values": [Vector2(-168, 59), Vector2(105, 59), Vector2(105, 59)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SwipeGesture/SwipeLine:points")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.533333, 1),
+"transitions": PackedFloat32Array(0.5, 1, 1),
+"update": 0,
+"values": [PackedVector2Array(0, 0, 0, 0), PackedVector2Array(0, 0, 273.975, 0), PackedVector2Array(0, 0, 273.975, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SwipeGesture:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cqlfs"]
+_data = {
+"RESET": SubResource("Animation_5qa7q"),
+"drag": SubResource("Animation_bg6c4"),
+"swipe": SubResource("Animation_kkuah")
+}
+
+[node name="MOBILE" type="CanvasLayer"]
+script = ExtResource("1_qd6f0")
+
+[node name="SwipeGesture" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SwipeLine" type="Line2D" parent="SwipeGesture"]
+texture_repeat = 2
+position = Vector2(-151, 71)
+texture = ExtResource("2_foy8w")
+texture_mode = 1
+
+[node name="HandSprite" type="TextureRect" parent="SwipeGesture"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -168.0
+offset_top = 59.0
+offset_right = -104.0
+offset_bottom = 123.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_8hm4i")
+stretch_mode = 3
+
+[node name="DragGesture" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SwipeLine2" type="Line2D" parent="DragGesture"]
+texture_repeat = 2
+position = Vector2(-304, 66)
+points = PackedVector2Array(0, 0, 0, 0)
+texture = ExtResource("2_foy8w")
+texture_mode = 1
+
+[node name="HandSprite2" type="TextureRect" parent="DragGesture"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -168.0
+offset_top = 59.0
+offset_right = -104.0
+offset_bottom = 123.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_bvx0q")
+stretch_mode = 3
+
+[node name="TextBox" type="NinePatchRect" parent="."]
+visible = false
+self_modulate = Color(1, 1, 1, 0.607843)
+custom_minimum_size = Vector2(35, 35)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -186.0
+offset_right = 250.0
+offset_bottom = -82.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = SubResource("AtlasTexture_7h6hc")
+patch_margin_left = 35
+patch_margin_top = 35
+patch_margin_right = 35
+patch_margin_bottom = 35
+
+[node name="ControlText" type="RichTextLabel" parent="TextBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 24.0
+offset_bottom = -21.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_24ehb")
+bbcode_enabled = true
+text = "[font_size=40][center]Tap and drag anywhere to drift[/center][/font_size]"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_cqlfs")
+}
+autoplay = "swipe"

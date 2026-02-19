@@ -1,0 +1,35 @@
+[gd_scene load_steps=8 format=3 uid="uid://bd6us8iyt61u5"]
+
+[ext_resource type="Texture2D" uid="uid://ba4r2vbfv7aw1" path="res://assets/sprites/ui_atlas.png" id="1_mfvc1"]
+[ext_resource type="Script" path="res://assets/scripts/ui/buttons/play_button.gd" id="3_km84q"]
+[ext_resource type="PackedScene" uid="uid://cla1wjefiwdit" path="res://scenes/components/button_scale_component.tscn" id="4_tps13"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f7x1j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ahxe"]
+atlas = ExtResource("1_mfvc1")
+region = Rect2(211, 77, 66, 66)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lj2xy"]
+content_margin_left = 0.0
+content_margin_right = 2.0
+content_margin_bottom = 6.0
+texture = SubResource("AtlasTexture_4ahxe")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ars2t"]
+atlas = ExtResource("1_mfvc1")
+region = Rect2(0, 78, 44, 44)
+
+[node name="QuitButton" type="Button"]
+custom_minimum_size = Vector2(64, 64)
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f7x1j")
+theme_override_styles/hover = SubResource("StyleBoxTexture_lj2xy")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_lj2xy")
+theme_override_styles/normal = SubResource("StyleBoxTexture_lj2xy")
+icon = SubResource("AtlasTexture_ars2t")
+icon_alignment = 1
+script = ExtResource("3_km84q")
+
+[node name="ButtonScaleComponent" parent="." instance=ExtResource("4_tps13")]
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

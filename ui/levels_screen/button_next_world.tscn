@@ -1,0 +1,24 @@
+[gd_scene load_steps=6 format=3 uid="uid://d0kn77rjut22w"]
+
+[ext_resource type="Texture2D" uid="uid://ba4r2vbfv7aw1" path="res://assets/sprites/ui_atlas.png" id="1_vqxhq"]
+[ext_resource type="Script" path="res://assets/scripts/ui/levels_screen/button_next_world.gd" id="2_6k48b"]
+[ext_resource type="PackedScene" uid="uid://cla1wjefiwdit" path="res://scenes/components/button_scale_component.tscn" id="2_xpryc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vijdx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bcjqu"]
+atlas = ExtResource("1_vqxhq")
+region = Rect2(92, 342, 110, 126)
+
+[node name="ButtonNextWorld" type="Button"]
+offset_right = 8.0
+offset_bottom = 8.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_vijdx")
+icon = SubResource("AtlasTexture_bcjqu")
+flat = true
+script = ExtResource("2_6k48b")
+offset = 1
+
+[node name="ButtonScaleComponent" parent="." instance=ExtResource("2_xpryc")]
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

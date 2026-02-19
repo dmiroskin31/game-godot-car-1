@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3 uid="uid://wksw88hvntq0"]
+
+[ext_resource type="PackedScene" uid="uid://cpcjy2sud0rgd" path="res://scenes/ui/start_screen.tscn" id="1_47deb"]
+[ext_resource type="PackedScene" uid="uid://bxcqfvdtc33y4" path="res://scenes/ui/hud.tscn" id="2_6j2ga"]
+[ext_resource type="PackedScene" uid="uid://dxlhhk0qxd0lj" path="res://scenes/ui/finish_screen.tscn" id="3_c7lh7"]
+
+[node name="MainCanvas" type="CanvasLayer"]
+
+[node name="StartScreen" parent="." instance=ExtResource("1_47deb")]
+
+[node name="FinishScreen" parent="." instance=ExtResource("3_c7lh7")]
+
+[node name="HUD" parent="." instance=ExtResource("2_6j2ga")]

@@ -1,0 +1,160 @@
+[gd_scene load_steps=13 format=3 uid="uid://dwm47mtkn33w3"]
+
+[ext_resource type="Script" path="res://assets/scripts/ui/levels_screen/button_level.gd" id="2_5dsv0"]
+[ext_resource type="FontFile" uid="uid://bbd3nlcysowp0" path="res://assets/fonts/fredoka_semibold.ttf" id="3_o6ccf"]
+[ext_resource type="LabelSettings" uid="uid://ds4i5wuqnb5y" path="res://resources/level_index_label_default.tres" id="3_teyjh"]
+[ext_resource type="Texture2D" uid="uid://ba4r2vbfv7aw1" path="res://assets/sprites/ui_atlas.png" id="5_n282h"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jqhmj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_76usw"]
+atlas = ExtResource("5_n282h")
+region = Rect2(210, 157, 250, 84)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cdk4j"]
+texture = SubResource("AtlasTexture_76usw")
+
+[sub_resource type="LabelSettings" id="LabelSettings_jcb5x"]
+font = ExtResource("3_o6ccf")
+font_size = 32
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_om5ih"]
+atlas = ExtResource("5_n282h")
+region = Rect2(435, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_evous"]
+atlas = ExtResource("5_n282h")
+region = Rect2(435, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_du0tc"]
+atlas = ExtResource("5_n282h")
+region = Rect2(435, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_04o2g"]
+atlas = ExtResource("5_n282h")
+region = Rect2(403, 0, 32, 32)
+
+[node name="ButtonLevel" type="Button"]
+custom_minimum_size = Vector2(252, 86)
+anchors_preset = -1
+anchor_right = 0.197
+anchor_bottom = 0.119
+offset_right = -0.160019
+offset_bottom = 0.32
+theme_override_styles/focus = SubResource("StyleBoxEmpty_jqhmj")
+theme_override_styles/hover = SubResource("StyleBoxTexture_cdk4j")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cdk4j")
+theme_override_styles/normal = SubResource("StyleBoxTexture_cdk4j")
+script = ExtResource("2_5dsv0")
+
+[node name="Index" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.167
+anchor_top = 0.5
+anchor_right = 0.167
+anchor_bottom = 0.5
+offset_left = -28.084
+offset_top = -25.0
+offset_right = 27.916
+offset_bottom = 24.0
+text = "0"
+label_settings = ExtResource("3_teyjh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Time" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.647
+anchor_top = 0.302
+anchor_right = 0.647
+anchor_bottom = 0.302
+offset_left = -74.044
+offset_top = -19.972
+offset_right = 73.956
+offset_bottom = 20.028
+text = "-- : -- : --"
+label_settings = SubResource("LabelSettings_jcb5x")
+vertical_alignment = 1
+
+[node name="Stars" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 0.567
+anchor_top = 0.698
+anchor_right = 0.567
+anchor_bottom = 0.698
+offset_left = -59.884
+offset_top = -20.028
+offset_right = 60.116
+offset_bottom = 19.972
+mouse_filter = 2
+
+[node name="Star1" type="TextureRect" parent="Stars"]
+modulate = Color(0, 0, 0, 0.490196)
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.417
+anchor_top = 0.698
+anchor_right = 0.417
+anchor_bottom = 0.698
+offset_left = -44.04
+offset_top = -23.92
+offset_right = -12.04
+offset_bottom = 8.08
+texture = SubResource("AtlasTexture_om5ih")
+stretch_mode = 3
+
+[node name="Star2" type="TextureRect" parent="Stars"]
+modulate = Color(0, 0, 0, 0.490196)
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.567
+anchor_top = 0.698
+anchor_right = 0.567
+anchor_bottom = 0.698
+offset_left = -24.04
+offset_top = -23.92
+offset_right = 7.95999
+offset_bottom = 8.08
+texture = SubResource("AtlasTexture_evous")
+stretch_mode = 3
+
+[node name="Star3" type="TextureRect" parent="Stars"]
+modulate = Color(0, 0, 0, 0.490196)
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.718
+anchor_top = 0.698
+anchor_right = 0.718
+anchor_bottom = 0.698
+offset_left = -4.16
+offset_top = -23.92
+offset_right = 27.84
+offset_bottom = 8.08
+texture = SubResource("AtlasTexture_du0tc")
+stretch_mode = 3
+
+[node name="Star4" type="TextureRect" parent="Stars"]
+visible = false
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.889
+anchor_top = 0.698
+anchor_right = 0.889
+anchor_bottom = 0.698
+offset_left = 13.32
+offset_top = -23.92
+offset_right = 45.32
+offset_bottom = 8.08
+texture = SubResource("AtlasTexture_04o2g")
+stretch_mode = 3
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="pressed" from="." to="." method="_on_pressed"]

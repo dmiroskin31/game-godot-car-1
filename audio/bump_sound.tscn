@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://b3303wvisxx6t"]
+
+[ext_resource type="AudioStream" uid="uid://tw26k8mkptn6" path="res://resources/impact_sfx_pack.tres" id="1_disj1"]
+
+[node name="BumpSound" type="AudioStreamPlayer"]
+stream = ExtResource("1_disj1")
+volume_db = -2.4
+bus = &"Sound"

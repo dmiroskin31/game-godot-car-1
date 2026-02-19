@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://3hjssi6npfqe"]
+
+[ext_resource type="Script" path="res://assets/scripts/ui/tutorial/pc_step_1.gd" id="1_1iobr"]
+[ext_resource type="Texture2D" uid="uid://ba4r2vbfv7aw1" path="res://assets/sprites/ui_atlas.png" id="2_ehnnt"]
+[ext_resource type="FontFile" uid="uid://bbd3nlcysowp0" path="res://assets/fonts/fredoka_semibold.ttf" id="3_0hwck"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3y8a"]
+atlas = ExtResource("2_ehnnt")
+region = Rect2(212, 472, 260, 168)
+
+[node name="PC" type="Node2D"]
+script = ExtResource("1_1iobr")
+
+[node name="TextBubble" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="TextBubble"]
+modulate = Color(1, 1, 1, 0.607843)
+texture = SubResource("AtlasTexture_s3y8a")
+centered = false
+
+[node name="ControlText" type="RichTextLabel" parent="TextBubble"]
+offset_top = 21.0
+offset_right = 260.0
+offset_bottom = 132.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_0hwck")
+bbcode_enabled = true
+text = "[font_size=40][center]The car follows your cursor[/center][/font_size]"
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

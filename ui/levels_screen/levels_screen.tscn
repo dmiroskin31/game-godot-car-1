@@ -1,0 +1,247 @@
+[gd_scene load_steps=18 format=3 uid="uid://fvvnfafw1ft8"]
+
+[ext_resource type="Shader" path="res://assets/shaders/infinite_scroll_texture.gdshader" id="1_7ndtr"]
+[ext_resource type="Script" path="res://assets/scripts/ui/levels_screen/levels_screen.gd" id="1_wa7lc"]
+[ext_resource type="Texture2D" uid="uid://bwjdna81ims4e" path="res://assets/sprites/star_pattern.png" id="2_oxyuf"]
+[ext_resource type="FontFile" uid="uid://bbd3nlcysowp0" path="res://assets/fonts/fredoka_semibold.ttf" id="3_fyw8t"]
+[ext_resource type="PackedScene" uid="uid://dwm47mtkn33w3" path="res://scenes/ui/levels_screen/button_level.tscn" id="4_ilrax"]
+[ext_resource type="PackedScene" uid="uid://d0kn77rjut22w" path="res://scenes/ui/levels_screen/button_next_world.tscn" id="6_e2pld"]
+[ext_resource type="PackedScene" uid="uid://bd6us8iyt61u5" path="res://scenes/ui/buttons/quit_button.tscn" id="6_e8pnj"]
+[ext_resource type="PackedScene" uid="uid://cswg852cknqkm" path="res://scenes/ui/levels_screen/button_previous_world.tscn" id="7_imcdg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0r7s4"]
+shader = ExtResource("1_7ndtr")
+shader_parameter/scroll_speed = 0.018
+shader_parameter/angle_degrees = 45.0
+shader_parameter/repeat_x = 4.0
+shader_parameter/repeat_y = 2.3
+shader_parameter/row_offset = 0.0
+shader_parameter/color_modifier = Color(0.0352941, 0.443137, 0.498039, 1)
+shader_parameter/texture_to_scroll = ExtResource("2_oxyuf")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_e1yc7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yeds2"]
+shader = ExtResource("1_7ndtr")
+shader_parameter/scroll_speed = 0.01
+shader_parameter/angle_degrees = 45.0
+shader_parameter/repeat_x = 7.0
+shader_parameter/repeat_y = 7.0
+shader_parameter/row_offset = 0.0
+shader_parameter/color_modifier = Color(0.0338182, 0.444227, 0.496988, 1)
+shader_parameter/texture_to_scroll = ExtResource("2_oxyuf")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_ftf47"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q8uv6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_btlsi"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_xs3xj"]
+font = ExtResource("3_fyw8t")
+font_size = 64
+outline_size = 16
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_nt4nv"]
+font = ExtResource("3_fyw8t")
+font_size = 40
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_slyok"]
+
+[node name="LevelsScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_wa7lc")
+world_max = 3
+world_names = PackedStringArray("THE BASICS", "COIN RUSH", "DRIVING SCHOOL", "A DRIFTER")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Background" type="TextureRect" parent="CanvasLayer"]
+material = SubResource("ShaderMaterial_0r7s4")
+custom_minimum_size = Vector2(1280, 720)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("CanvasTexture_e1yc7")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+visible = false
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(2048, 2048)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+material = SubResource("ShaderMaterial_yeds2")
+scale = Vector2(2048, 2048)
+texture = SubResource("CanvasTexture_ftf47")
+centered = false
+
+[node name="HUD" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 0.031
+anchor_top = 0.049
+anchor_right = 0.969
+anchor_bottom = 0.137
+offset_left = 0.32
+offset_top = -0.280003
+offset_right = -0.320068
+offset_bottom = 0.359993
+grow_horizontal = 0
+
+[node name="ButtonsPanel" type="PanelContainer" parent="HUD"]
+layout_direction = 3
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.033
+anchor_top = -0.621
+anchor_right = -0.033
+anchor_bottom = -0.621
+offset_left = 46.5999
+offset_top = 47.744
+offset_right = 398.6
+offset_bottom = 111.744
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_q8uv6")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/ButtonsPanel"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 32
+alignment = 2
+
+[node name="QuitButton" parent="HUD/ButtonsPanel/HBoxContainer" instance=ExtResource("6_e8pnj")]
+layout_mode = 2
+
+[node name="Header" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -336.0
+offset_top = -328.0
+offset_right = 336.0
+offset_bottom = -192.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_btlsi")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Header"]
+layout_mode = 2
+theme_override_constants/separation = -4
+
+[node name="WorldIndexLabel" type="Label" parent="Header/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "WORLD 1"
+label_settings = SubResource("LabelSettings_xs3xj")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WorldNameLabel" type="Label" parent="Header/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "THE BASICS"
+label_settings = SubResource("LabelSettings_nt4nv")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Levels" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -268.0
+offset_top = -183.0
+offset_right = 268.0
+offset_bottom = 311.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_slyok")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Levels"]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="LevelColumn_1" type="VBoxContainer" parent="Levels/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ButtonLevel" parent="Levels/HBoxContainer/LevelColumn_1" instance=ExtResource("4_ilrax")]
+layout_mode = 2
+
+[node name="ButtonLevel2" parent="Levels/HBoxContainer/LevelColumn_1" instance=ExtResource("4_ilrax")]
+layout_mode = 2
+
+[node name="ButtonLevel3" parent="Levels/HBoxContainer/LevelColumn_1" instance=ExtResource("4_ilrax")]
+layout_mode = 2
+
+[node name="ButtonLevel4" parent="Levels/HBoxContainer/LevelColumn_1" instance=ExtResource("4_ilrax")]
+layout_mode = 2
+
+[node name="ButtonLevel5" parent="Levels/HBoxContainer/LevelColumn_1" instance=ExtResource("4_ilrax")]
+layout_mode = 2
+
+[node name="LevelColumn_2" type="VBoxContainer" parent="Levels/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ButtonLevel6" parent="Levels/HBoxContainer/LevelColumn_2" instance=ExtResource("4_ilrax")]
+layout_mode = 2
+
+[node name="ButtonLevel7" parent="Levels/HBoxContainer/LevelColumn_2" instance=ExtResource("4_ilrax")]
+layout_mode = 2
+
+[node name="ButtonLevel8" parent="Levels/HBoxContainer/LevelColumn_2" instance=ExtResource("4_ilrax")]
+layout_mode = 2
+
+[node name="ButtonLevel9" parent="Levels/HBoxContainer/LevelColumn_2" instance=ExtResource("4_ilrax")]
+layout_mode = 2
+
+[node name="ButtonLevel10" parent="Levels/HBoxContainer/LevelColumn_2" instance=ExtResource("4_ilrax")]
+layout_mode = 2
+
+[node name="ButtonNextWorld" parent="." instance=ExtResource("6_e2pld")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 364.0
+offset_top = -23.0
+offset_right = 488.0
+offset_bottom = 113.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ButtonPreviousWorld" parent="." instance=ExtResource("7_imcdg")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -484.0
+offset_top = -23.0
+offset_right = -360.0
+offset_bottom = 113.0
+grow_horizontal = 2
+grow_vertical = 2

@@ -1,0 +1,265 @@
+[gd_scene load_steps=10 format=4 uid="uid://je77foohln43"]
+
+[ext_resource type="PackedScene" uid="uid://wksw88hvntq0" path="res://scenes/ui/main_canvas.tscn" id="1_0bh3h"]
+[ext_resource type="PackedScene" uid="uid://cvr85ssawouvn" path="res://scenes/managers/level_manager.tscn" id="2_conpe"]
+[ext_resource type="PackedScene" uid="uid://c4ufo4gydm5jr" path="res://scenes/tilemap/tile_map.tscn" id="3_gfxxw"]
+[ext_resource type="Shader" path="res://assets/shaders/infinite_scroll_texture.gdshader" id="4_7qp80"]
+[ext_resource type="PackedScene" uid="uid://c7bqmj4325sq0" path="res://scenes/actors/finish_line.tscn" id="4_a5aya"]
+[ext_resource type="Texture2D" uid="uid://cybxeli1n678m" path="res://assets/sprites/square_pattern.png" id="5_hd2as"]
+[ext_resource type="PackedScene" uid="uid://clrd7o0clc4ch" path="res://scenes/actors/car_spawner.tscn" id="5_qubm0"]
+[ext_resource type="PackedScene" uid="uid://s8a3k7wjfu8c" path="res://scenes/actors/collectable_objective.tscn" id="8_sa62f"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xe473"]
+shader = ExtResource("4_7qp80")
+shader_parameter/scroll_speed = 0.0
+shader_parameter/angle_degrees = 0.0
+shader_parameter/repeat_x = 15.0
+shader_parameter/repeat_y = 15.0
+shader_parameter/row_offset = 0.0
+shader_parameter/color_modifier = Color(0.2565, 0.387125, 0.57, 1)
+shader_parameter/texture_to_scroll = ExtResource("5_hd2as")
+
+[node name="Level" type="Node2D"]
+
+[node name="MainCanvas" parent="." instance=ExtResource("1_0bh3h")]
+
+[node name="LevelManager" parent="." instance=ExtResource("2_conpe")]
+time_platinum = 0.849
+time_gold = 1.609
+time_silver = 2.309
+time_bronze = 3.909
+
+[node name="TileMap" parent="." instance=ExtResource("3_gfxxw")]
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="RoadTileMapLayer" parent="TileMap" index="0"]
+position = Vector2(0, -1)
+tile_map_data = PackedByteArray("AAAdABgAAAAEAAEAAAAdABcAAAAAAAEAAAAdABYAAAAAAAEAAAAcABgAAAAEAAEAAAAcABcAAAAAAAEAAAAcABYAAAAAAAEAAAAbABgAAAAEAAEAAAAbABcAAAAAAAEAAAAbABYAAAAAAAEAAAAaABgAAAAEAAEAAAAaABcAAAAAAAEAAAAaABYAAAAAAAEAAAAZABgAAAAEAAEAAAAZABcAAAAAAAEAAAAZABYAAAAAAAEAAAAYABgAAAABAAEAAAAYABcAAAADAAEAAAAYABYAAAADAAEAAAAdABUAAAAEAAAAAAAcABUAAAAEAAAAAAAbABUAAAAEAAAAAAAaABUAAAAEAAAAAAAZABUAAAAEAAAAAAAYABUAAAACAAEAAAAhABgAAAAEAAEAAAAhABcAAAAAAAEAAAAhABYAAAAAAAEAAAAhABUAAAAAAAIAAAAgABgAAAAEAAEAAAAgABcAAAAAAAEAAAAgABYAAAAAAAEAAAAgABUAAAAEAAAAAAAfABgAAAAEAAEAAAAfABcAAAAAAAEAAAAfABYAAAAAAAEAAAAfABUAAAAEAAAAAAAeABgAAAAEAAEAAAAeABcAAAAAAAEAAAAeABYAAAAAAAEAAAAeABUAAAAEAAAAAAAkABgAAAABAAAAAAAkABcAAAADAAAAAAAkABYAAAADAAAAAAAkABUAAAADAAAAAAAjABgAAAAEAAEAAAAjABcAAAAAAAEAAAAjABYAAAAAAAEAAAAjABUAAAAAAAEAAAAiABgAAAAEAAEAAAAiABcAAAAAAAEAAAAiABYAAAAAAAEAAAAiABUAAAAAAAEAAAA5ABgAAAAEAAEAAAA5ABcAAAAAAAEAAAA5ABYAAAAAAAEAAAA5ABUAAAAAAAMAAAA4ABgAAAAEAAEAAAA4ABcAAAAAAAEAAAA4ABYAAAAAAAEAAAA4ABUAAAAAAAEAAAA3ABgAAAAEAAEAAAA3ABcAAAAAAAEAAAA3ABYAAAAAAAEAAAA3ABUAAAAAAAEAAAA2ABgAAAABAAEAAAA2ABcAAAADAAEAAAA2ABYAAAADAAEAAAA2ABUAAAADAAEAAABCABgAAAABAAAAAABCABcAAAADAAAAAABCABYAAAADAAAAAABCABUAAAACAAAAAABBABgAAAAEAAEAAABBABcAAAAAAAEAAABBABYAAAAAAAEAAABBABUAAAAEAAAAAABAABgAAAAEAAEAAABAABcAAAAAAAEAAABAABYAAAAAAAEAAABAABUAAAAEAAAAAAA/ABgAAAAEAAEAAAA/ABcAAAAAAAEAAAA/ABYAAAAAAAEAAAA/ABUAAAAEAAAAAAA+ABgAAAAEAAEAAAA+ABcAAAAAAAEAAAA+ABYAAAAAAAEAAAA+ABUAAAAEAAAAAAA9ABgAAAAEAAEAAAA9ABcAAAAAAAEAAAA9ABYAAAAAAAEAAAA9ABUAAAAEAAAAAAA8ABgAAAAEAAEAAAA8ABcAAAAAAAEAAAA8ABYAAAAAAAEAAAA8ABUAAAAEAAAAAAA7ABgAAAAEAAEAAAA7ABcAAAAAAAEAAAA7ABYAAAAAAAEAAAA7ABUAAAAEAAAAAAA6ABgAAAAEAAEAAAA6ABcAAAAAAAEAAAA6ABYAAAAAAAEAAAA6ABUAAAAEAAAAAAAkABQAAAADAAAAAAAjABQAAAAAAAEAAAAiABQAAAAAAAEAAAAhABQAAAADAAEAAAA4ABQAAAAAAAEAAAA3ABQAAAAAAAEAAAA2ABQAAAADAAEAAAA5ABQAAAADAAAAAAAhAA0AAAADAAEAAAAhAA4AAAADAAEAAAAhAA8AAAADAAEAAAAhABAAAAADAAEAAAAhABEAAAADAAEAAAAhABIAAAADAAEAAAAiAA0AAAAAAAEAAAAiAA4AAAAAAAEAAAAiAA8AAAAAAAEAAAAiABAAAAAAAAEAAAAiABEAAAAAAAEAAAAiABIAAAAAAAEAAAAjAA0AAAAAAAEAAAAjAA4AAAAAAAEAAAAjAA8AAAAAAAEAAAAjABAAAAAAAAEAAAAjABEAAAAAAAEAAAAjABIAAAAAAAEAAAAkAA0AAAAAAAEAAAAkAA4AAAAAAAEAAAAkAA8AAAABAAMAAAAkABAAAAADAAAAAAAkABEAAAADAAAAAAAkABIAAAADAAAAAAAlAA0AAAAAAAEAAAAlAA4AAAAAAAEAAAAlAA8AAAAEAAEAAAAmAA0AAAAAAAEAAAAmAA4AAAAAAAEAAAAmAA8AAAAEAAEAAAAnAA0AAAAAAAEAAAAnAA4AAAAAAAEAAAAnAA8AAAAEAAEAAAAoAA0AAAAAAAEAAAAoAA4AAAAAAAEAAAAoAA8AAAAEAAEAAAApAA0AAAAAAAEAAAApAA4AAAAAAAEAAAApAA8AAAAEAAEAAAAqAA0AAAAAAAMAAAAqAA4AAAABAAMAAAAqAA8AAAABAAAAAAArAA4AAAAEAAEAAAAsAA4AAAAEAAEAAAAtAA4AAAAEAAEAAAAuAA4AAAAEAAEAAAAvAA4AAAAEAAEAAAAwAA0AAAAAAAIAAAAwAA4AAAABAAIAAAAwAA8AAAABAAEAAAAxAA0AAAAAAAEAAAAxAA4AAAAAAAEAAAAxAA8AAAAEAAEAAAAyAA0AAAAAAAEAAAAyAA4AAAAAAAEAAAAyAA8AAAAEAAEAAAAzAA0AAAAAAAEAAAAzAA4AAAAAAAEAAAAzAA8AAAAEAAEAAAA0AA0AAAAAAAEAAAA0AA4AAAAAAAEAAAA0AA8AAAAEAAEAAAA1AA0AAAAAAAEAAAA1AA4AAAAAAAEAAAA1AA8AAAAEAAEAAAA2AA0AAAAAAAEAAAA2AA4AAAAAAAEAAAA2AA8AAAABAAIAAAA2ABAAAAADAAEAAAA2ABEAAAADAAEAAAA2ABIAAAADAAEAAAA3AA0AAAAAAAEAAAA3AA4AAAAAAAEAAAA3AA8AAAAAAAEAAAA3ABAAAAAAAAEAAAA3ABEAAAAAAAEAAAA3ABIAAAAAAAEAAAA4AA0AAAAAAAEAAAA4AA4AAAAAAAEAAAA4AA8AAAAAAAEAAAA4ABAAAAAAAAEAAAA4ABEAAAAAAAEAAAA4ABIAAAAAAAEAAAA5AA0AAAADAAAAAAA5AA4AAAADAAAAAAA5AA8AAAADAAAAAAA5ABAAAAADAAAAAAA5ABEAAAADAAAAAAA5ABIAAAADAAAAAAAhAAwAAAACAAEAAAAiAAwAAAAEAAAAAAAjAAwAAAAEAAAAAAAkAAwAAAAEAAAAAAAlAAwAAAAEAAAAAAAmAAwAAAAEAAAAAAAnAAwAAAAEAAAAAAAoAAwAAAAEAAAAAAApAAwAAAAEAAAAAAAqAAwAAAACAAAAAAArAA0AAAAEAAAAAAAsAA0AAAAEAAAAAAAtAA0AAAAEAAAAAAAuAA0AAAAEAAAAAAAvAA0AAAAEAAAAAAAwAAwAAAACAAEAAAAxAAwAAAAEAAAAAAAyAAwAAAAEAAAAAAAzAAwAAAAEAAAAAAA0AAwAAAAEAAAAAAA1AAwAAAAEAAAAAAA2AAwAAAAEAAAAAAA3AAwAAAAEAAAAAAA4AAwAAAAEAAAAAAA5AAwAAAACAAAAAAAkABMAAAADAAAAAAAjABMAAAAAAAEAAAAiABMAAAAAAAEAAAAhABMAAAADAAEAAAA5ABMAAAADAAAAAAA4ABMAAAAAAAEAAAA3ABMAAAAAAAEAAAA2ABMAAAADAAEAAAA=")
+
+[node name="ShadowTileMapLayer" parent="TileMap" index="1"]
+tile_map_data = PackedByteArray("AAAkABgAAAABAAAAAAAkABcAAAADAAAAAAAkABYAAAADAAAAAAAkABUAAAADAAAAAAAjABgAAAAEAAEAAAAjABcAAAAAAAEAAAAjABYAAAAAAAEAAAAjABUAAAAAAAEAAAAiABgAAAAEAAEAAAAiABcAAAAAAAEAAAAiABYAAAAAAAEAAAAiABUAAAAAAAEAAAAhABgAAAAEAAEAAAAhABcAAAAAAAEAAAAhABYAAAAAAAEAAAAhABUAAAAAAAIAAAAgABgAAAAEAAEAAAAgABcAAAAAAAEAAAAgABYAAAAAAAEAAAAgABUAAAAEAAAAAAAfABgAAAAEAAEAAAAfABcAAAAAAAEAAAAfABYAAAAAAAEAAAAfABUAAAAEAAAAAAAeABgAAAAEAAEAAAAeABcAAAAAAAEAAAAeABYAAAAAAAEAAAAeABUAAAAEAAAAAAAdABgAAAAEAAEAAAAdABcAAAAAAAEAAAAdABYAAAAAAAEAAAAdABUAAAAEAAAAAAAcABgAAAAEAAEAAAAcABcAAAAAAAEAAAAcABYAAAAAAAEAAAAcABUAAAAEAAAAAAAbABgAAAAEAAEAAAAbABcAAAAAAAEAAAAbABYAAAAAAAEAAAAbABUAAAAEAAAAAAAaABgAAAAEAAEAAAAaABcAAAAAAAEAAAAaABYAAAAAAAEAAAAaABUAAAAEAAAAAAAZABgAAAAEAAEAAAAZABcAAAAAAAEAAAAZABYAAAAAAAEAAAAZABUAAAAEAAAAAAAYABgAAAABAAEAAAAYABcAAAADAAEAAAAYABYAAAADAAEAAAAYABUAAAACAAEAAAAkABQAAAADAAAAAAAkABMAAAADAAAAAAAkABIAAAADAAAAAAAkABEAAAADAAAAAAAkABAAAAADAAAAAAAkAA8AAAABAAMAAAAkAA4AAAAAAAEAAAAkAA0AAAAAAAEAAAAkAAwAAAAEAAAAAAAjABQAAAAAAAEAAAAjABMAAAAAAAEAAAAjABIAAAAAAAEAAAAjABEAAAAAAAEAAAAjABAAAAAAAAEAAAAjAA8AAAAAAAEAAAAjAA4AAAAAAAEAAAAjAA0AAAAAAAEAAAAjAAwAAAAEAAAAAAAiABQAAAAAAAEAAAAiABMAAAAAAAEAAAAiABIAAAAAAAEAAAAiABEAAAAAAAEAAAAiABAAAAAAAAEAAAAiAA8AAAAAAAEAAAAiAA4AAAAAAAEAAAAiAA0AAAAAAAEAAAAiAAwAAAAEAAAAAAAhABQAAAADAAEAAAAhABMAAAADAAEAAAAhABIAAAADAAEAAAAhABEAAAADAAEAAAAhABAAAAADAAEAAAAhAA8AAAADAAEAAAAhAA4AAAADAAEAAAAhAA0AAAADAAEAAAAhAAwAAAACAAEAAAAqAA8AAAABAAAAAAAqAA4AAAABAAMAAAAqAA0AAAAAAAMAAAAqAAwAAAACAAAAAAApAA8AAAAEAAEAAAApAA4AAAAAAAEAAAApAA0AAAAAAAEAAAApAAwAAAAEAAAAAAAoAA8AAAAEAAEAAAAoAA4AAAAAAAEAAAAoAA0AAAAAAAEAAAAoAAwAAAAEAAAAAAAnAA8AAAAEAAEAAAAnAA4AAAAAAAEAAAAnAA0AAAAAAAEAAAAnAAwAAAAEAAAAAAAmAA8AAAAEAAEAAAAmAA4AAAAAAAEAAAAmAA0AAAAAAAEAAAAmAAwAAAAEAAAAAAAlAA8AAAAEAAEAAAAlAA4AAAAAAAEAAAAlAA0AAAAAAAEAAAAlAAwAAAAEAAAAAAAvAA4AAAAEAAEAAAAvAA0AAAAEAAAAAAAuAA4AAAAEAAEAAAAuAA0AAAAEAAAAAAAtAA4AAAAEAAEAAAAtAA0AAAAEAAAAAAAsAA4AAAAEAAEAAAAsAA0AAAAEAAAAAAArAA4AAAAEAAEAAAArAA0AAAAEAAAAAAA5AA8AAAADAAAAAAA5AA4AAAADAAAAAAA5AA0AAAADAAAAAAA5AAwAAAACAAAAAAA4AA8AAAAAAAEAAAA4AA4AAAAAAAEAAAA4AA0AAAAAAAEAAAA4AAwAAAAEAAAAAAA3AA8AAAAAAAEAAAA3AA4AAAAAAAEAAAA3AA0AAAAAAAEAAAA3AAwAAAAEAAAAAAA2AA8AAAABAAIAAAA2AA4AAAAAAAEAAAA2AA0AAAAAAAEAAAA2AAwAAAAEAAAAAAA1AA8AAAAEAAEAAAA1AA4AAAAAAAEAAAA1AA0AAAAAAAEAAAA1AAwAAAAEAAAAAAA0AA8AAAAEAAEAAAA0AA4AAAAAAAEAAAA0AA0AAAAAAAEAAAA0AAwAAAAEAAAAAAAzAA8AAAAEAAEAAAAzAA4AAAAAAAEAAAAzAA0AAAAAAAEAAAAzAAwAAAAEAAAAAAAyAA8AAAAEAAEAAAAyAA4AAAAAAAEAAAAyAA0AAAAAAAEAAAAyAAwAAAAEAAAAAAAxAA8AAAAEAAEAAAAxAA4AAAAAAAEAAAAxAA0AAAAAAAEAAAAxAAwAAAAEAAAAAAAwAA8AAAABAAEAAAAwAA4AAAABAAIAAAAwAA0AAAAAAAIAAAAwAAwAAAACAAEAAAA5ABgAAAAEAAEAAAA5ABcAAAAAAAEAAAA5ABYAAAAAAAEAAAA5ABUAAAAAAAMAAAA5ABQAAAADAAAAAAA5ABMAAAADAAAAAAA5ABIAAAADAAAAAAA5ABEAAAADAAAAAAA5ABAAAAADAAAAAAA4ABgAAAAEAAEAAAA4ABcAAAAAAAEAAAA4ABYAAAAAAAEAAAA4ABUAAAAAAAEAAAA4ABQAAAAAAAEAAAA4ABMAAAAAAAEAAAA4ABIAAAAAAAEAAAA4ABEAAAAAAAEAAAA4ABAAAAAAAAEAAAA3ABgAAAAEAAEAAAA3ABcAAAAAAAEAAAA3ABYAAAAAAAEAAAA3ABUAAAAAAAEAAAA3ABQAAAAAAAEAAAA3ABMAAAAAAAEAAAA3ABIAAAAAAAEAAAA3ABEAAAAAAAEAAAA3ABAAAAAAAAEAAAA2ABgAAAABAAEAAAA2ABcAAAADAAEAAAA2ABYAAAADAAEAAAA2ABUAAAADAAEAAAA2ABQAAAADAAEAAAA2ABMAAAADAAEAAAA2ABIAAAADAAEAAAA2ABEAAAADAAEAAAA2ABAAAAADAAEAAABCABgAAAABAAAAAABCABcAAAADAAAAAABCABYAAAADAAAAAABCABUAAAACAAAAAABBABgAAAAEAAEAAABBABcAAAAAAAEAAABBABYAAAAAAAEAAABBABUAAAAEAAAAAABAABgAAAAEAAEAAABAABcAAAAAAAEAAABAABYAAAAAAAEAAABAABUAAAAEAAAAAAA/ABgAAAAEAAEAAAA/ABcAAAAAAAEAAAA/ABYAAAAAAAEAAAA/ABUAAAAEAAAAAAA+ABgAAAAEAAEAAAA+ABcAAAAAAAEAAAA+ABYAAAAAAAEAAAA+ABUAAAAEAAAAAAA9ABgAAAAEAAEAAAA9ABcAAAAAAAEAAAA9ABYAAAAAAAEAAAA9ABUAAAAEAAAAAAA8ABgAAAAEAAEAAAA8ABcAAAAAAAEAAAA8ABYAAAAAAAEAAAA8ABUAAAAEAAAAAAA7ABgAAAAEAAEAAAA7ABcAAAAAAAEAAAA7ABYAAAAAAAEAAAA7ABUAAAAEAAAAAAA6ABgAAAAEAAEAAAA6ABcAAAAAAAEAAAA6ABYAAAAAAAEAAAA6ABUAAAAEAAAAAAA=")
+
+[node name="Sprite2D" parent="TileMap/ParallaxBackground/ParallaxLayer" index="0"]
+material = SubResource("ShaderMaterial_xe473")
+
+[node name="Actors" type="Node2D" parent="."]
+
+[node name="FinishLine" parent="Actors" instance=ExtResource("4_a5aya")]
+position = Vector2(4200, 1472)
+rotation = 1.57079
+
+[node name="CarSpawner" parent="Actors" instance=ExtResource("5_qubm0")]
+position = Vector2(1648, 1472)
+
+[node name="CollectableSet3" type="Node2D" parent="Actors"]
+position = Vector2(1984, 1472)
+metadata/_edit_group_ = true
+
+[node name="CollectableObjective3" parent="Actors/CollectableSet3" instance=ExtResource("8_sa62f")]
+position = Vector2(-64, 0)
+
+[node name="CollectableObjective4" parent="Actors/CollectableSet3" instance=ExtResource("8_sa62f")]
+
+[node name="CollectableObjective5" parent="Actors/CollectableSet3" instance=ExtResource("8_sa62f")]
+position = Vector2(64, 0)
+
+[node name="CollectableSet4" type="Node2D" parent="Actors"]
+position = Vector2(2176, 1472)
+metadata/_edit_group_ = true
+
+[node name="CollectableObjective3" parent="Actors/CollectableSet4" instance=ExtResource("8_sa62f")]
+position = Vector2(-64, 0)
+
+[node name="CollectableObjective4" parent="Actors/CollectableSet4" instance=ExtResource("8_sa62f")]
+
+[node name="CollectableObjective5" parent="Actors/CollectableSet4" instance=ExtResource("8_sa62f")]
+position = Vector2(64, 0)
+
+[node name="CollectableSet12" type="Node2D" parent="Actors"]
+position = Vector2(3648, 1472)
+metadata/_edit_group_ = true
+
+[node name="CollectableObjective4" parent="Actors/CollectableSet12" instance=ExtResource("8_sa62f")]
+
+[node name="CollectableObjective5" parent="Actors/CollectableSet12" instance=ExtResource("8_sa62f")]
+position = Vector2(64, 0)
+
+[node name="CollectableSet13" type="Node2D" parent="Actors"]
+position = Vector2(3840, 1472)
+metadata/_edit_group_ = true
+
+[node name="CollectableObjective3" parent="Actors/CollectableSet13" instance=ExtResource("8_sa62f")]
+position = Vector2(-64, 0)
+
+[node name="CollectableObjective4" parent="Actors/CollectableSet13" instance=ExtResource("8_sa62f")]
+
+[node name="CollectableObjective5" parent="Actors/CollectableSet13" instance=ExtResource("8_sa62f")]
+position = Vector2(64, 0)
+
+[node name="CollectableSet6" type="Node2D" parent="Actors"]
+position = Vector2(2304, 896)
+metadata/_edit_group_ = true
+
+[node name="CollectableObjective3" parent="Actors/CollectableSet6" instance=ExtResource("8_sa62f")]
+position = Vector2(-64, 0)
+
+[node name="CollectableObjective4" parent="Actors/CollectableSet6" instance=ExtResource("8_sa62f")]
+
+[node name="CollectableObjective5" parent="Actors/CollectableSet6" instance=ExtResource("8_sa62f")]
+position = Vector2(64, 0)
+
+[node name="CollectableSet7" type="Node2D" parent="Actors"]
+position = Vector2(2496, 896)
+metadata/_edit_group_ = true
+
+[node name="CollectableObjective3" parent="Actors/CollectableSet7" instance=ExtResource("8_sa62f")]
+position = Vector2(-64, 0)
+
+[node name="CollectableObjective4" parent="Actors/CollectableSet7" instance=ExtResource("8_sa62f")]
+
+[node name="CollectableObjective5" parent="Actors/CollectableSet7" instance=ExtResource("8_sa62f")]
+position = Vector2(64, 0)
+
+[node name="CollectableObjective6" parent="Actors/CollectableSet7" instance=ExtResource("8_sa62f")]
+position = Vector2(128, 0)
+
+[node name="CollectableObjective7" parent="Actors/CollectableSet7" instance=ExtResource("8_sa62f")]
+position = Vector2(192, 0)
+
+[node name="CollectableSet8" type="Node2D" parent="Actors"]
+position = Vector2(3200, 896)
+metadata/_edit_group_ = true
+
+[node name="CollectableObjective3" parent="Actors/CollectableSet8" instance=ExtResource("8_sa62f")]
+position = Vector2(-64, 0)
+
+[node name="CollectableObjective4" parent="Actors/CollectableSet8" instance=ExtResource("8_sa62f")]
+
+[node name="CollectableObjective5" parent="Actors/CollectableSet8" instance=ExtResource("8_sa62f")]
+position = Vector2(64, 0)
+
+[node name="CollectableSet9" type="Node2D" parent="Actors"]
+position = Vector2(3392, 896)
+metadata/_edit_group_ = true
+
+[node name="CollectableObjective3" parent="Actors/CollectableSet9" instance=ExtResource("8_sa62f")]
+position = Vector2(-64, 0)
+
+[node name="CollectableObjective4" parent="Actors/CollectableSet9" instance=ExtResource("8_sa62f")]
+
+[node name="CollectableObjective5" parent="Actors/CollectableSet9" instance=ExtResource("8_sa62f")]
+position = Vector2(64, 0)
+
+[node name="CollectableObjective6" parent="Actors/CollectableSet9" instance=ExtResource("8_sa62f")]
+position = Vector2(128, 0)
+
+[node name="CollectableObjective7" parent="Actors/CollectableSet9" instance=ExtResource("8_sa62f")]
+position = Vector2(192, 0)
+
+[node name="CollectableSet2" type="Node2D" parent="Actors"]
+position = Vector2(2240, 1344)
+metadata/_edit_group_ = true
+
+[node name="CollectableObjective3" parent="Actors/CollectableSet2" instance=ExtResource("8_sa62f")]
+position = Vector2(0, -64)
+
+[node name="CollectableObjective4" parent="Actors/CollectableSet2" instance=ExtResource("8_sa62f")]
+
+[node name="CollectableObjective5" parent="Actors/CollectableSet2" instance=ExtResource("8_sa62f")]
+position = Vector2(0, 64)
+
+[node name="CollectableSet5" type="Node2D" parent="Actors"]
+position = Vector2(2240, 1152)
+metadata/_edit_group_ = true
+
+[node name="CollectableObjective3" parent="Actors/CollectableSet5" instance=ExtResource("8_sa62f")]
+position = Vector2(0, -64)
+
+[node name="CollectableObjective6" parent="Actors/CollectableSet5" instance=ExtResource("8_sa62f")]
+position = Vector2(0, -128)
+
+[node name="CollectableObjective7" parent="Actors/CollectableSet5" instance=ExtResource("8_sa62f")]
+position = Vector2(0, -192)
+
+[node name="CollectableObjective4" parent="Actors/CollectableSet5" instance=ExtResource("8_sa62f")]
+
+[node name="CollectableObjective5" parent="Actors/CollectableSet5" instance=ExtResource("8_sa62f")]
+position = Vector2(0, 64)
+
+[node name="CollectableSet10" type="Node2D" parent="Actors"]
+position = Vector2(3584, 1216)
+metadata/_edit_group_ = true
+
+[node name="CollectableObjective3" parent="Actors/CollectableSet10" instance=ExtResource("8_sa62f")]
+position = Vector2(0, -64)
+
+[node name="CollectableObjective4" parent="Actors/CollectableSet10" instance=ExtResource("8_sa62f")]
+
+[node name="CollectableObjective5" parent="Actors/CollectableSet10" instance=ExtResource("8_sa62f")]
+position = Vector2(0, 64)
+
+[node name="CollectableObjective6" parent="Actors/CollectableSet10" instance=ExtResource("8_sa62f")]
+position = Vector2(0, 128)
+
+[node name="CollectableObjective7" parent="Actors/CollectableSet10" instance=ExtResource("8_sa62f")]
+position = Vector2(0, 192)
+
+[node name="CollectableObjective8" parent="Actors/CollectableSet10" instance=ExtResource("8_sa62f")]
+position = Vector2(0, 256)
+
+[node name="CollectableSet11" type="Node2D" parent="Actors"]
+position = Vector2(3584, 1024)
+metadata/_edit_group_ = true
+
+[node name="CollectableObjective3" parent="Actors/CollectableSet11" instance=ExtResource("8_sa62f")]
+position = Vector2(0, -64)
+
+[node name="CollectableObjective4" parent="Actors/CollectableSet11" instance=ExtResource("8_sa62f")]
+
+[node name="CollectableObjective5" parent="Actors/CollectableSet11" instance=ExtResource("8_sa62f")]
+position = Vector2(0, 64)
+
+[node name="CollectableObjective" parent="Actors" instance=ExtResource("8_sa62f")]
+position = Vector2(2768, 872)
+
+[node name="CollectableObjective2" parent="Actors" instance=ExtResource("8_sa62f")]
+position = Vector2(2768, 920)
+
+[node name="CollectableObjective3" parent="Actors" instance=ExtResource("8_sa62f")]
+position = Vector2(3056, 872)
+
+[node name="CollectableObjective4" parent="Actors" instance=ExtResource("8_sa62f")]
+position = Vector2(3056, 920)
+
+[node name="CollectableObjective5" parent="Actors" instance=ExtResource("8_sa62f")]
+position = Vector2(3008, 872)
+
+[node name="CollectableObjective6" parent="Actors" instance=ExtResource("8_sa62f")]
+position = Vector2(3008, 920)
+
+[node name="CollectableObjective7" parent="Actors" instance=ExtResource("8_sa62f")]
+position = Vector2(2960, 872)
+
+[node name="CollectableObjective8" parent="Actors" instance=ExtResource("8_sa62f")]
+position = Vector2(2960, 920)
+
+[node name="CollectableObjective9" parent="Actors" instance=ExtResource("8_sa62f")]
+position = Vector2(2912, 872)
+
+[node name="CollectableObjective10" parent="Actors" instance=ExtResource("8_sa62f")]
+position = Vector2(2912, 920)
+
+[node name="CollectableObjective11" parent="Actors" instance=ExtResource("8_sa62f")]
+position = Vector2(2864, 872)
+
+[node name="CollectableObjective12" parent="Actors" instance=ExtResource("8_sa62f")]
+position = Vector2(2864, 920)
+
+[node name="CollectableObjective13" parent="Actors" instance=ExtResource("8_sa62f")]
+position = Vector2(2816, 872)
+
+[node name="CollectableObjective14" parent="Actors" instance=ExtResource("8_sa62f")]
+position = Vector2(2816, 920)
+
+[editable path="TileMap"]

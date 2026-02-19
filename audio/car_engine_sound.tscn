@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://hh4a8ebndwvc"]
+
+[ext_resource type="AudioStream" uid="uid://c8wmpk2erml0k" path="res://assets/audio/car_engine_0.ogg" id="1_o5brt"]
+[ext_resource type="Script" path="res://assets/scripts/audio/car_engine_sound.gd" id="2_ggcis"]
+
+[node name="CarEngineSound" type="AudioStreamPlayer"]
+stream = ExtResource("1_o5brt")
+bus = &"Sound"
+parameters/looping = true
+script = ExtResource("2_ggcis")
+speed_scale = 0.27

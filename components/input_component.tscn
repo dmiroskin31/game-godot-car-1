@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://c3yp714ikqtyq"]
+
+[ext_resource type="Script" path="res://assets/scripts/components/input_component.gd" id="1_bkrmm"]
+[ext_resource type="Texture2D" uid="uid://b1ki5ylex6cq2" path="res://assets/sprites/touch_line.png" id="2_lhgyv"]
+
+[node name="InputComponent" type="Node2D"]
+script = ExtResource("1_bkrmm")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Line2D" type="Line2D" parent="CanvasLayer"]
+texture_repeat = 2
+texture = ExtResource("2_lhgyv")
+texture_mode = 1

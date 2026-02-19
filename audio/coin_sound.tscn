@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bnneg6m1st66c"]
+
+[ext_resource type="AudioStream" uid="uid://cu33vnbn1tcma" path="res://assets/audio/bubble_pop.ogg" id="1_cfsun"]
+
+[node name="CoinSound" type="AudioStreamPlayer"]
+stream = ExtResource("1_cfsun")
+volume_db = -4.0
+bus = &"Sound"

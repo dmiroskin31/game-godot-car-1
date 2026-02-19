@@ -1,0 +1,335 @@
+[gd_scene load_steps=12 format=4 uid="uid://32b81fyhcshn"]
+
+[ext_resource type="PackedScene" uid="uid://wksw88hvntq0" path="res://scenes/ui/main_canvas.tscn" id="1_tq7h5"]
+[ext_resource type="PackedScene" uid="uid://c4ufo4gydm5jr" path="res://scenes/tilemap/tile_map.tscn" id="2_yfh53"]
+[ext_resource type="Shader" path="res://assets/shaders/infinite_scroll_texture.gdshader" id="3_wr1na"]
+[ext_resource type="Texture2D" uid="uid://cybxeli1n678m" path="res://assets/sprites/square_pattern.png" id="4_64haj"]
+[ext_resource type="PackedScene" uid="uid://cvr85ssawouvn" path="res://scenes/managers/level_manager.tscn" id="5_lqnj8"]
+[ext_resource type="PackedScene" uid="uid://c7bqmj4325sq0" path="res://scenes/actors/finish_line.tscn" id="6_p6od5"]
+[ext_resource type="PackedScene" uid="uid://clrd7o0clc4ch" path="res://scenes/actors/car_spawner.tscn" id="7_tb20o"]
+[ext_resource type="PackedScene" uid="uid://bnc0c20n8kyu7" path="res://scenes/actors/cone_obstacle.tscn" id="10_owr3c"]
+[ext_resource type="PackedScene" uid="uid://s8a3k7wjfu8c" path="res://scenes/actors/collectable_objective.tscn" id="12_g7crp"]
+[ext_resource type="PackedScene" uid="uid://bo4dqvf44rllg" path="res://scenes/actors/collectable_objective_plus.tscn" id="13_nrxlf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_81hyi"]
+shader = ExtResource("3_wr1na")
+shader_parameter/scroll_speed = 0.0
+shader_parameter/angle_degrees = 0.0
+shader_parameter/repeat_x = 20.0
+shader_parameter/repeat_y = 20.0
+shader_parameter/row_offset = 0.0
+shader_parameter/color_modifier = Color(0.427451, 0.341176, 0.470588, 1)
+shader_parameter/texture_to_scroll = ExtResource("4_64haj")
+
+[node name="Level" type="Node2D"]
+
+[node name="MainCanvas" parent="." instance=ExtResource("1_tq7h5")]
+
+[node name="LevelManager" parent="." instance=ExtResource("5_lqnj8")]
+time_platinum = 2.519
+time_gold = 3.509
+time_silver = 4.609
+time_bronze = 5.509
+
+[node name="TileMap" parent="." instance=ExtResource("2_yfh53")]
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="RoadTileMapLayer" parent="TileMap" index="0"]
+tile_map_data = PackedByteArray("AAArAB0AAAAEAAEAAAArABwAAAAAAAEAAAArABsAAAAAAAEAAAArABoAAAAAAAEAAAArABkAAAAAAAEAAAArABgAAAAAAAEAAAArABcAAAAAAAEAAAArABYAAAAEAAAAAAAqAB0AAAAEAAEAAAAqABwAAAAAAAEAAAAqABsAAAAAAAEAAAAqABoAAAAAAAEAAAAqABkAAAAAAAEAAAAqABgAAAAAAAEAAAAqABcAAAAAAAEAAAAqABYAAAAEAAAAAAApAB0AAAAEAAEAAAApABwAAAAAAAEAAAApABsAAAAAAAEAAAApABoAAAAAAAEAAAApABkAAAAAAAEAAAApABgAAAAAAAEAAAApABcAAAAAAAEAAAApABYAAAAEAAAAAAAoAB0AAAAEAAEAAAAoABwAAAAAAAEAAAAoABsAAAAAAAEAAAAoABoAAAAAAAEAAAAoABkAAAAAAAEAAAAoABgAAAAAAAEAAAAoABcAAAAAAAEAAAAoABYAAAAEAAAAAAAnAB0AAAAEAAEAAAAnABwAAAAAAAEAAAAnABsAAAAAAAEAAAAnABoAAAAAAAEAAAAnABkAAAAAAAEAAAAnABgAAAAAAAEAAAAnABcAAAAAAAEAAAAnABYAAAAEAAAAAAAmAB0AAAAEAAEAAAAmABwAAAAAAAEAAAAmABsAAAAAAAEAAAAmABoAAAAAAAEAAAAmABkAAAAAAAEAAAAmABgAAAAAAAEAAAAmABcAAAAAAAEAAAAmABYAAAAEAAAAAAAlAB0AAAAEAAEAAAAlABwAAAAAAAEAAAAlABsAAAAAAAEAAAAlABoAAAAAAAEAAAAlABkAAAAAAAEAAAAlABgAAAAAAAEAAAAlABcAAAAAAAEAAAAlABYAAAAEAAAAAAAkAB0AAAAEAAEAAAAkABwAAAAAAAEAAAAkABsAAAAAAAEAAAAkABoAAAAAAAEAAAAkABkAAAAAAAEAAAAkABgAAAAAAAEAAAAkABcAAAAAAAEAAAAkABYAAAAEAAAAAAAjAB0AAAAEAAEAAAAjABwAAAAAAAEAAAAjABsAAAAAAAEAAAAjABoAAAAAAAEAAAAjABkAAAAAAAEAAAAjABgAAAAAAAEAAAAjABcAAAAAAAEAAAAjABYAAAAEAAAAAAAiAB0AAAAEAAEAAAAiABwAAAAAAAEAAAAiABsAAAAAAAEAAAAiABoAAAAAAAEAAAAiABkAAAAAAAEAAAAiABgAAAAAAAEAAAAiABcAAAAAAAEAAAAiABYAAAAEAAAAAAAhAB0AAAAEAAEAAAAhABwAAAAAAAEAAAAhABsAAAAAAAEAAAAhABoAAAAAAAEAAAAhABkAAAAAAAEAAAAhABgAAAAAAAEAAAAhABcAAAAAAAEAAAAhABYAAAAEAAAAAAAgAB0AAAAEAAEAAAAgABwAAAAAAAEAAAAgABsAAAAAAAEAAAAgABoAAAAAAAEAAAAgABkAAAAAAAEAAAAgABgAAAAAAAEAAAAgABcAAAAAAAEAAAAgABYAAAAEAAAAAAAfAB0AAAAEAAEAAAAfABwAAAAAAAEAAAAfABsAAAAAAAEAAAAfABoAAAAAAAEAAAAfABkAAAAAAAEAAAAfABgAAAAAAAEAAAAfABcAAAAAAAEAAAAfABYAAAAEAAAAAAAeAB0AAAAEAAEAAAAeABwAAAAAAAEAAAAeABsAAAAAAAEAAAAeABoAAAAAAAEAAAAeABkAAAAAAAEAAAAeABgAAAAAAAEAAAAeABcAAAAAAAEAAAAeABYAAAAEAAAAAAAdAB0AAAAEAAEAAAAdABwAAAAAAAEAAAAdABsAAAAAAAEAAAAdABoAAAAAAAEAAAAdABkAAAAAAAEAAAAdABgAAAAAAAEAAAAdABcAAAAAAAEAAAAdABYAAAAEAAAAAAAcAB0AAAAEAAEAAAAcABwAAAAAAAEAAAAcABsAAAAAAAEAAAAcABoAAAAAAAEAAAAcABkAAAAAAAEAAAAcABgAAAAAAAEAAAAcABcAAAAAAAEAAAAcABYAAAAEAAAAAAAbAB0AAAAEAAEAAAAbABwAAAAAAAEAAAAbABsAAAAAAAEAAAAbABoAAAAAAAEAAAAbABkAAAAAAAEAAAAbABgAAAAAAAEAAAAbABcAAAAAAAEAAAAbABYAAAAEAAAAAAAaAB0AAAAEAAEAAAAaABwAAAAAAAEAAAAaABsAAAAAAAEAAAAaABoAAAAAAAEAAAAaABkAAAAAAAEAAAAaABgAAAAAAAEAAAAaABcAAAAAAAEAAAAaABYAAAAEAAAAAAAZAB0AAAAEAAEAAAAZABwAAAAAAAEAAAAZABsAAAAAAAEAAAAZABoAAAAAAAEAAAAZABkAAAAAAAEAAAAZABgAAAAAAAEAAAAZABcAAAAAAAEAAAAZABYAAAAEAAAAAAAYAB0AAAAEAAEAAAAYABwAAAAAAAEAAAAYABsAAAAAAAEAAAAYABoAAAAAAAEAAAAYABkAAAAAAAEAAAAYABgAAAAAAAEAAAAYABcAAAAAAAEAAAAYABYAAAAEAAAAAAAXAB0AAAAEAAEAAAAXABwAAAAAAAEAAAAXABsAAAAAAAEAAAAXABoAAAAAAAEAAAAXABkAAAAAAAEAAAAXABgAAAAAAAEAAAAXABcAAAAAAAEAAAAXABYAAAAEAAAAAAAWAB0AAAABAAEAAAAWABwAAAADAAEAAAAWABsAAAADAAEAAAAWABoAAAADAAEAAAAWABkAAAADAAEAAAAWABgAAAADAAEAAAAWABcAAAADAAEAAAAWABYAAAACAAEAAAAwAB0AAAABAAAAAAAwABwAAAADAAAAAAAwABsAAAADAAAAAAAwABoAAAADAAAAAAAwABkAAAADAAAAAAAwABgAAAADAAAAAAAwABcAAAADAAAAAAAwABYAAAACAAAAAAAvAB0AAAAEAAEAAAAvABwAAAAAAAEAAAAvABsAAAAAAAEAAAAvABoAAAAAAAEAAAAvABkAAAAAAAEAAAAvABgAAAAAAAEAAAAvABcAAAAAAAEAAAAvABYAAAAEAAAAAAAuAB0AAAAEAAEAAAAuABwAAAAAAAEAAAAuABsAAAAAAAEAAAAuABoAAAAAAAEAAAAuABkAAAAAAAEAAAAuABgAAAAAAAEAAAAuABcAAAAAAAEAAAAuABYAAAAEAAAAAAAtAB0AAAAEAAEAAAAtABwAAAAAAAEAAAAtABsAAAAAAAEAAAAtABoAAAAAAAEAAAAtABkAAAAAAAEAAAAtABgAAAAAAAEAAAAtABcAAAAAAAEAAAAtABYAAAAEAAAAAAAsAB0AAAAEAAEAAAAsABwAAAAAAAEAAAAsABsAAAAAAAEAAAAsABoAAAAAAAEAAAAsABkAAAAAAAEAAAAsABgAAAAAAAEAAAAsABcAAAAAAAEAAAAsABYAAAAEAAAAAAA=")
+
+[node name="ShadowTileMapLayer" parent="TileMap" index="1"]
+tile_map_data = PackedByteArray("AAAwAB0AAAABAAAAAAAwABwAAAADAAAAAAAwABsAAAADAAAAAAAwABoAAAADAAAAAAAwABkAAAADAAAAAAAwABgAAAADAAAAAAAwABcAAAADAAAAAAAwABYAAAACAAAAAAAvAB0AAAAEAAEAAAAvABwAAAAAAAEAAAAvABsAAAAAAAEAAAAvABoAAAAAAAEAAAAvABkAAAAAAAEAAAAvABgAAAAAAAEAAAAvABcAAAAAAAEAAAAvABYAAAAEAAAAAAAuAB0AAAAEAAEAAAAuABwAAAAAAAEAAAAuABsAAAAAAAEAAAAuABoAAAAAAAEAAAAuABkAAAAAAAEAAAAuABgAAAAAAAEAAAAuABcAAAAAAAEAAAAuABYAAAAEAAAAAAAtAB0AAAAEAAEAAAAtABwAAAAAAAEAAAAtABsAAAAAAAEAAAAtABoAAAAAAAEAAAAtABkAAAAAAAEAAAAtABgAAAAAAAEAAAAtABcAAAAAAAEAAAAtABYAAAAEAAAAAAAsAB0AAAAEAAEAAAAsABwAAAAAAAEAAAAsABsAAAAAAAEAAAAsABoAAAAAAAEAAAAsABkAAAAAAAEAAAAsABgAAAAAAAEAAAAsABcAAAAAAAEAAAAsABYAAAAEAAAAAAArAB0AAAAEAAEAAAArABwAAAAAAAEAAAArABsAAAAAAAEAAAArABoAAAAAAAEAAAArABkAAAAAAAEAAAArABgAAAAAAAEAAAArABcAAAAAAAEAAAArABYAAAAEAAAAAAAqAB0AAAAEAAEAAAAqABwAAAAAAAEAAAAqABsAAAAAAAEAAAAqABoAAAAAAAEAAAAqABkAAAAAAAEAAAAqABgAAAAAAAEAAAAqABcAAAAAAAEAAAAqABYAAAAEAAAAAAApAB0AAAAEAAEAAAApABwAAAAAAAEAAAApABsAAAAAAAEAAAApABoAAAAAAAEAAAApABkAAAAAAAEAAAApABgAAAAAAAEAAAApABcAAAAAAAEAAAApABYAAAAEAAAAAAAoAB0AAAAEAAEAAAAoABwAAAAAAAEAAAAoABsAAAAAAAEAAAAoABoAAAAAAAEAAAAoABkAAAAAAAEAAAAoABgAAAAAAAEAAAAoABcAAAAAAAEAAAAoABYAAAAEAAAAAAAnAB0AAAAEAAEAAAAnABwAAAAAAAEAAAAnABsAAAAAAAEAAAAnABoAAAAAAAEAAAAnABkAAAAAAAEAAAAnABgAAAAAAAEAAAAnABcAAAAAAAEAAAAnABYAAAAEAAAAAAAmAB0AAAAEAAEAAAAmABwAAAAAAAEAAAAmABsAAAAAAAEAAAAmABoAAAAAAAEAAAAmABkAAAAAAAEAAAAmABgAAAAAAAEAAAAmABcAAAAAAAEAAAAmABYAAAAEAAAAAAAlAB0AAAAEAAEAAAAlABwAAAAAAAEAAAAlABsAAAAAAAEAAAAlABoAAAAAAAEAAAAlABkAAAAAAAEAAAAlABgAAAAAAAEAAAAlABcAAAAAAAEAAAAlABYAAAAEAAAAAAAkAB0AAAAEAAEAAAAkABwAAAAAAAEAAAAkABsAAAAAAAEAAAAkABoAAAAAAAEAAAAkABkAAAAAAAEAAAAkABgAAAAAAAEAAAAkABcAAAAAAAEAAAAkABYAAAAEAAAAAAAjAB0AAAAEAAEAAAAjABwAAAAAAAEAAAAjABsAAAAAAAEAAAAjABoAAAAAAAEAAAAjABkAAAAAAAEAAAAjABgAAAAAAAEAAAAjABcAAAAAAAEAAAAjABYAAAAEAAAAAAAiAB0AAAAEAAEAAAAiABwAAAAAAAEAAAAiABsAAAAAAAEAAAAiABoAAAAAAAEAAAAiABkAAAAAAAEAAAAiABgAAAAAAAEAAAAiABcAAAAAAAEAAAAiABYAAAAEAAAAAAAhAB0AAAAEAAEAAAAhABwAAAAAAAEAAAAhABsAAAAAAAEAAAAhABoAAAAAAAEAAAAhABkAAAAAAAEAAAAhABgAAAAAAAEAAAAhABcAAAAAAAEAAAAhABYAAAAEAAAAAAAgAB0AAAAEAAEAAAAgABwAAAAAAAEAAAAgABsAAAAAAAEAAAAgABoAAAAAAAEAAAAgABkAAAAAAAEAAAAgABgAAAAAAAEAAAAgABcAAAAAAAEAAAAgABYAAAAEAAAAAAAfAB0AAAAEAAEAAAAfABwAAAAAAAEAAAAfABsAAAAAAAEAAAAfABoAAAAAAAEAAAAfABkAAAAAAAEAAAAfABgAAAAAAAEAAAAfABcAAAAAAAEAAAAfABYAAAAEAAAAAAAeAB0AAAAEAAEAAAAeABwAAAAAAAEAAAAeABsAAAAAAAEAAAAeABoAAAAAAAEAAAAeABkAAAAAAAEAAAAeABgAAAAAAAEAAAAeABcAAAAAAAEAAAAeABYAAAAEAAAAAAAdAB0AAAAEAAEAAAAdABwAAAAAAAEAAAAdABsAAAAAAAEAAAAdABoAAAAAAAEAAAAdABkAAAAAAAEAAAAdABgAAAAAAAEAAAAdABcAAAAAAAEAAAAdABYAAAAEAAAAAAAcAB0AAAAEAAEAAAAcABwAAAAAAAEAAAAcABsAAAAAAAEAAAAcABoAAAAAAAEAAAAcABkAAAAAAAEAAAAcABgAAAAAAAEAAAAcABcAAAAAAAEAAAAcABYAAAAEAAAAAAAbAB0AAAAEAAEAAAAbABwAAAAAAAEAAAAbABsAAAAAAAEAAAAbABoAAAAAAAEAAAAbABkAAAAAAAEAAAAbABgAAAAAAAEAAAAbABcAAAAAAAEAAAAbABYAAAAEAAAAAAAaAB0AAAAEAAEAAAAaABwAAAAAAAEAAAAaABsAAAAAAAEAAAAaABoAAAAAAAEAAAAaABkAAAAAAAEAAAAaABgAAAAAAAEAAAAaABcAAAAAAAEAAAAaABYAAAAEAAAAAAAZAB0AAAAEAAEAAAAZABwAAAAAAAEAAAAZABsAAAAAAAEAAAAZABoAAAAAAAEAAAAZABkAAAAAAAEAAAAZABgAAAAAAAEAAAAZABcAAAAAAAEAAAAZABYAAAAEAAAAAAAYAB0AAAAEAAEAAAAYABwAAAAAAAEAAAAYABsAAAAAAAEAAAAYABoAAAAAAAEAAAAYABkAAAAAAAEAAAAYABgAAAAAAAEAAAAYABcAAAAAAAEAAAAYABYAAAAEAAAAAAAXAB0AAAAEAAEAAAAXABwAAAAAAAEAAAAXABsAAAAAAAEAAAAXABoAAAAAAAEAAAAXABkAAAAAAAEAAAAXABgAAAAAAAEAAAAXABcAAAAAAAEAAAAXABYAAAAEAAAAAAAWAB0AAAABAAEAAAAWABwAAAADAAEAAAAWABsAAAADAAEAAAAWABoAAAADAAEAAAAWABkAAAADAAEAAAAWABgAAAADAAEAAAAWABcAAAADAAEAAAAWABYAAAACAAEAAAA=")
+
+[node name="Sprite2D" parent="TileMap/ParallaxBackground/ParallaxLayer" index="0"]
+material = SubResource("ShaderMaterial_81hyi")
+
+[node name="Actors" type="Node2D" parent="."]
+
+[node name="FinishLine" parent="Actors" instance=ExtResource("6_p6od5")]
+position = Vector2(2752, 1736)
+
+[node name="CarSpawner" parent="Actors" instance=ExtResource("7_tb20o")]
+position = Vector2(1568, 1488)
+rotation = 1.57079
+
+[node name="ConeObstacle" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(1664, 1472)
+
+[node name="ConeObstacle2" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(1664, 1536)
+
+[node name="ConeObstacle9" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(1664, 1600)
+
+[node name="ConeObstacle10" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(1664, 1664)
+
+[node name="ConeObstacle6" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2240, 1536)
+
+[node name="ConeObstacle8" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2240, 1600)
+
+[node name="ConeObstacle18" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2240, 1664)
+
+[node name="ConeObstacle5" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(1856, 1664)
+
+[node name="ConeObstacle11" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(1856, 1728)
+
+[node name="ConeObstacle12" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(1856, 1792)
+
+[node name="ConeObstacle3" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(1472, 1472)
+
+[node name="ConeObstacle4" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(1472, 1536)
+
+[node name="ConeObstacle15" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(1472, 1600)
+
+[node name="ConeObstacle16" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(1472, 1664)
+
+[node name="ConeObstacle17" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(1472, 1728)
+
+[node name="ConeObstacle20" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(1472, 1792)
+
+[node name="ConeObstacle24" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(1472, 1856)
+
+[node name="ConeObstacle25" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(1856, 1856)
+
+[node name="ConeObstacle14" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2432, 1664)
+
+[node name="ConeObstacle19" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2432, 1728)
+
+[node name="ConeObstacle21" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2432, 1792)
+
+[node name="ConeObstacle26" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2432, 1856)
+
+[node name="ConeObstacle58" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2624, 1728)
+
+[node name="ConeObstacle59" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2624, 1792)
+
+[node name="ConeObstacle60" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2624, 1856)
+
+[node name="ConeObstacle7" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2048, 1664)
+
+[node name="ConeObstacle13" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2048, 1728)
+
+[node name="ConeObstacle36" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2048, 1856)
+
+[node name="ConeObstacle27" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(1920, 1664)
+
+[node name="ConeObstacle28" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(1984, 1664)
+
+[node name="ConeObstacle22" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2496, 1664)
+
+[node name="ConeObstacle23" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2624, 1664)
+
+[node name="ConeObstacle70" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(3072, 1536)
+
+[node name="ConeObstacle71" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(3072, 1600)
+
+[node name="ConeObstacle72" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(3072, 1664)
+
+[node name="ConeObstacle75" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(3072, 1728)
+
+[node name="ConeObstacle76" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(3072, 1792)
+
+[node name="ConeObstacle77" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(3072, 1856)
+
+[node name="ConeObstacle73" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(3072, 1472)
+
+[node name="ConeObstacle64" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2880, 1728)
+
+[node name="ConeObstacle67" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2880, 1664)
+
+[node name="ConeObstacle29" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2560, 1664)
+
+[node name="ConeObstacle30" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(1792, 1472)
+
+[node name="ConeObstacle31" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(1728, 1472)
+
+[node name="ConeObstacle32" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(1856, 1472)
+
+[node name="ConeObstacle33" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(1920, 1472)
+
+[node name="ConeObstacle34" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(1984, 1472)
+
+[node name="ConeObstacle35" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2048, 1472)
+
+[node name="ConeObstacle37" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2112, 1472)
+
+[node name="ConeObstacle38" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2176, 1472)
+
+[node name="ConeObstacle39" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2240, 1472)
+
+[node name="ConeObstacle40" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2304, 1472)
+
+[node name="ConeObstacle41" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2368, 1472)
+
+[node name="ConeObstacle42" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2432, 1472)
+
+[node name="ConeObstacle43" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2496, 1472)
+
+[node name="ConeObstacle48" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(1600, 1856)
+
+[node name="ConeObstacle52" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(1536, 1856)
+
+[node name="ConeObstacle49" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(1664, 1856)
+
+[node name="ConeObstacle50" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(1728, 1856)
+
+[node name="ConeObstacle51" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(1792, 1856)
+
+[node name="ConeObstacle53" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2112, 1856)
+
+[node name="ConeObstacle54" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2176, 1856)
+
+[node name="ConeObstacle55" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2240, 1856)
+
+[node name="ConeObstacle56" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2304, 1856)
+
+[node name="ConeObstacle57" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2368, 1856)
+
+[node name="ConeObstacle78" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2880, 1856)
+
+[node name="ConeObstacle82" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(3008, 1856)
+
+[node name="ConeObstacle83" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2944, 1856)
+
+[node name="ConeObstacle79" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2688, 1856)
+
+[node name="ConeObstacle80" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2752, 1856)
+
+[node name="ConeObstacle81" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2816, 1856)
+
+[node name="ConeObstacle44" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2560, 1472)
+
+[node name="ConeObstacle45" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2624, 1472)
+
+[node name="ConeObstacle47" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2688, 1472)
+
+[node name="ConeObstacle65" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2752, 1472)
+
+[node name="ConeObstacle66" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2816, 1472)
+
+[node name="ConeObstacle68" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2880, 1472)
+
+[node name="ConeObstacle69" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2944, 1472)
+
+[node name="ConeObstacle74" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(3008, 1472)
+
+[node name="ConeObstacle61" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2688, 1664)
+
+[node name="ConeObstacle62" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2752, 1664)
+
+[node name="ConeObstacle63" parent="Actors" instance=ExtResource("10_owr3c")]
+position = Vector2(2816, 1664)
+
+[node name="CollectableObjectivePlus" parent="Actors" instance=ExtResource("13_nrxlf")]
+position = Vector2(1664, 1720)
+
+[node name="CollectableObjectivePlus2" parent="Actors" instance=ExtResource("13_nrxlf")]
+position = Vector2(1952, 1792)
+
+[node name="CollectableObjectivePlus3" parent="Actors" instance=ExtResource("13_nrxlf")]
+position = Vector2(2240, 1720)
+
+[node name="CollectableObjective" parent="Actors" instance=ExtResource("12_g7crp")]
+position = Vector2(1928, 1568)
+
+[node name="CollectableObjective2" parent="Actors" instance=ExtResource("12_g7crp")]
+position = Vector2(1976, 1568)
+
+[node name="CollectableObjective3" parent="Actors" instance=ExtResource("12_g7crp")]
+position = Vector2(2552, 1568)
+
+[node name="CollectableObjective4" parent="Actors" instance=ExtResource("12_g7crp")]
+position = Vector2(2600, 1568)
+
+[node name="CollectableObjective5" parent="Actors" instance=ExtResource("12_g7crp")]
+position = Vector2(2648, 1568)
+
+[node name="CollectableObjective6" parent="Actors" instance=ExtResource("12_g7crp")]
+position = Vector2(2976, 1648)
+
+[node name="CollectableObjective7" parent="Actors" instance=ExtResource("12_g7crp")]
+position = Vector2(2976, 1696)
+
+[node name="CollectableObjective8" parent="Actors" instance=ExtResource("12_g7crp")]
+position = Vector2(2976, 1744)
+
+[editable path="TileMap"]

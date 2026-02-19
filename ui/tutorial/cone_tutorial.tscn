@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bmljys461nd25"]
+
+[ext_resource type="Script" uid="uid://dxfiq8i00pm3u" path="res://assets/scripts/ui/tutorial/visible_until_start.gd" id="1_gllys"]
+[ext_resource type="Texture2D" uid="uid://ba4r2vbfv7aw1" path="res://assets/sprites/ui_atlas.png" id="2_05alt"]
+[ext_resource type="FontFile" uid="uid://bbd3nlcysowp0" path="res://assets/fonts/fredoka_semibold.ttf" id="4_pyl85"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ao4ca"]
+atlas = ExtResource("2_05alt")
+region = Rect2(212, 472, 260, 168)
+
+[node name="ConeTutorial" type="Node2D" unique_id=1289766698]
+script = ExtResource("1_gllys")
+
+[node name="TextBubble" type="Node2D" parent="." unique_id=2129104537]
+
+[node name="Sprite2D" type="Sprite2D" parent="TextBubble" unique_id=1410565455]
+modulate = Color(1, 1, 1, 0.607843)
+scale = Vector2(1.07738, 0.934524)
+texture = SubResource("AtlasTexture_ao4ca")
+centered = false
+
+[node name="ControlText" type="RichTextLabel" parent="TextBubble" unique_id=1609394311]
+offset_left = -2.0
+offset_top = 15.0
+offset_right = 280.0
+offset_bottom = 136.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("4_pyl85")
+bbcode_enabled = true
+text = "[font_size=36][center]Avoid cones,
+they add time![/center][/font_size]"

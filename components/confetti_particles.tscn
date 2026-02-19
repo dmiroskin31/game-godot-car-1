@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3 uid="uid://daqixajavfkif"]
+
+[sub_resource type="Curve" id="Curve_qvms4"]
+_data = [Vector2(0, 0.507728), 0.0, 8.38244, 0, 0, Vector2(0.149813, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_sijeh"]
+_data = [Vector2(0.599251, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_i4e8d"]
+_data = [Vector2(0.0973783, 1), 0.0, 0.0, 0, 0, Vector2(0.292135, 0.316847), 0.0, 0.0, 0, 0, Vector2(0.456929, 0.658424), 0.0, 0.0, 0, 0, Vector2(0.636704, 0.296754), 0.0, 0.0, 0, 0, Vector2(0.794008, 0.628284), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 6
+
+[sub_resource type="Gradient" id="Gradient_khopp"]
+offsets = PackedFloat32Array(0.65272, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="ConfettiParticles" type="CPUParticles2D"]
+z_index = 5
+emitting = false
+lifetime = 6.0
+one_shot = true
+speed_scale = 2.6
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+angular_velocity_min = 50.0
+angular_velocity_max = 100.0
+linear_accel_min = -15.0
+linear_accel_max = -15.0
+angle_min = -720.0
+angle_max = 720.0
+scale_amount_min = 8.0
+scale_amount_max = 16.0
+scale_amount_curve = SubResource("Curve_qvms4")
+split_scale = true
+scale_curve_x = SubResource("Curve_sijeh")
+scale_curve_y = SubResource("Curve_i4e8d")
+color = Color(1, 0.854833, 0.33, 1)
+color_ramp = SubResource("Gradient_khopp")

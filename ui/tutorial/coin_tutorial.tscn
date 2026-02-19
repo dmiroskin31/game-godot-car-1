@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://dp0xybfe7lnpf"]
+
+[ext_resource type="Script" path="res://assets/scripts/ui/tutorial/visible_until_start.gd" id="1_amsww"]
+[ext_resource type="Texture2D" uid="uid://ba4r2vbfv7aw1" path="res://assets/sprites/ui_atlas.png" id="2_lspq2"]
+[ext_resource type="FontFile" uid="uid://bbd3nlcysowp0" path="res://assets/fonts/fredoka_semibold.ttf" id="3_1c1bu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nnny6"]
+atlas = ExtResource("2_lspq2")
+region = Rect2(212, 472, 260, 168)
+
+[node name="CoinTutorial" type="Node2D"]
+script = ExtResource("1_amsww")
+
+[node name="TextBubble" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="TextBubble"]
+modulate = Color(1, 1, 1, 0.607843)
+scale = Vector2(1.02308, 1)
+texture = SubResource("AtlasTexture_nnny6")
+centered = false
+
+[node name="ControlText" type="RichTextLabel" parent="TextBubble"]
+offset_left = 3.0
+offset_top = 21.0
+offset_right = 263.0
+offset_bottom = 132.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_1c1bu")
+bbcode_enabled = true
+text = "[font_size=36][center]Collect coins to improve your time[/center][/font_size]"

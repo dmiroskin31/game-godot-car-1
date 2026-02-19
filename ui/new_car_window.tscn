@@ -1,0 +1,261 @@
+[gd_scene load_steps=29 format=3 uid="uid://du12q0uek701f"]
+
+[ext_resource type="FontFile" uid="uid://bbd3nlcysowp0" path="res://assets/fonts/fredoka_semibold.ttf" id="1_es7gd"]
+[ext_resource type="Script" path="res://assets/scripts/ui/new_car_window.gd" id="1_xsf8v"]
+[ext_resource type="Texture2D" uid="uid://b4p5wx1q4hfkt" path="res://assets/sprites/cars/main_car.png" id="2_q666n"]
+[ext_resource type="Shader" path="res://assets/shaders/darkened_blur.gdshader" id="2_yrjy8"]
+[ext_resource type="Texture2D" uid="uid://ba4r2vbfv7aw1" path="res://assets/sprites/ui_atlas.png" id="4_n1sxx"]
+[ext_resource type="PackedScene" uid="uid://cla1wjefiwdit" path="res://scenes/components/button_scale_component.tscn" id="6_earsv"]
+[ext_resource type="Script" path="res://assets/scripts/components/new_car_vfx.gd" id="7_cj0ow"]
+[ext_resource type="PackedScene" uid="uid://daqixajavfkif" path="res://scenes/components/confetti_particles.tscn" id="8_mpu3b"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ufqi5"]
+shader = ExtResource("2_yrjy8")
+shader_parameter/lod = 1.65
+shader_parameter/mix_percentage = 0.65
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_ot0h0"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_pmknc"]
+font = ExtResource("1_es7gd")
+font_size = 48
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5r7n2"]
+atlas = ExtResource("4_n1sxx")
+region = Rect2(0, 472, 212, 134)
+
+[sub_resource type="Animation" id="Animation_dvf2y"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CarSpritePivot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_de2ym"]
+resource_name = "idle"
+length = 10.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CarSpritePivot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.28319]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7fa8a"]
+_data = {
+"RESET": SubResource("Animation_dvf2y"),
+"idle": SubResource("Animation_de2ym")
+}
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dxqny"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4j3i"]
+atlas = ExtResource("4_n1sxx")
+region = Rect2(250, 241, 210, 100)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g3xw4"]
+texture = SubResource("AtlasTexture_d4j3i")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kenab"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2r8gs"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8nc45"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_le3at"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m5tsu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kktty"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7nb6l"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_atgia"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_54fy5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j7bsd"]
+
+[node name="NewCarWindow" type="CanvasLayer"]
+script = ExtResource("1_xsf8v")
+metadata/_edit_lock_ = true
+
+[node name="Background" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_ufqi5")
+custom_minimum_size = Vector2(1280, 720)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("CanvasTexture_ot0h0")
+
+[node name="InputBlocker" type="Control" parent="."]
+custom_minimum_size = Vector2(1280, 720)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -110.0
+offset_top = -62.0
+offset_right = 110.0
+offset_bottom = 62.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Header" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -115.5
+offset_top = -159.0
+offset_right = 115.5
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "NEW CAR !"
+label_settings = SubResource("LabelSettings_pmknc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NewCarFrame" type="Control" parent="."]
+custom_minimum_size = Vector2(212, 135)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -106.0
+offset_top = -88.0
+offset_right = 106.0
+offset_bottom = 47.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_group_ = true
+
+[node name="Background" type="TextureRect" parent="NewCarFrame"]
+layout_mode = 0
+offset_right = 212.0
+offset_bottom = 135.0
+texture = SubResource("AtlasTexture_5r7n2")
+stretch_mode = 3
+
+[node name="CarSpritePivot" type="Control" parent="NewCarFrame"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 106.0
+offset_top = 62.0
+offset_right = 106.0
+offset_bottom = 62.0
+metadata/_edit_use_anchors_ = true
+
+[node name="CarSprite" type="Sprite2D" parent="NewCarFrame/CarSpritePivot"]
+unique_name_in_owner = true
+texture = ExtResource("2_q666n")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="NewCarFrame"]
+libraries = {
+"": SubResource("AnimationLibrary_7fa8a")
+}
+autoplay = "idle"
+
+[node name="UnlockedVFX" type="Node2D" parent="NewCarFrame"]
+position = Vector2(-534, -272)
+script = ExtResource("7_cj0ow")
+
+[node name="ConfettiParticles" parent="NewCarFrame/UnlockedVFX" instance=ExtResource("8_mpu3b")]
+position = Vector2(637, 334)
+
+[node name="ConfettiParticles2" parent="NewCarFrame/UnlockedVFX" instance=ExtResource("8_mpu3b")]
+position = Vector2(637, 334)
+color = Color(0.913725, 0.0470588, 0.337255, 1)
+
+[node name="ConfettiParticles3" parent="NewCarFrame/UnlockedVFX" instance=ExtResource("8_mpu3b")]
+position = Vector2(637, 334)
+color = Color(0, 0.905882, 0.494118, 1)
+
+[node name="ConfettiParticles4" parent="NewCarFrame/UnlockedVFX" instance=ExtResource("8_mpu3b")]
+position = Vector2(637, 334)
+color = Color(0.054902, 0.713726, 0.929412, 1)
+
+[node name="EquipButton" type="Button" parent="."]
+custom_minimum_size = Vector2(211, 101)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -105.5
+offset_top = 68.0
+offset_right = 105.5
+offset_bottom = 169.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_hover_color = Color(0.160784, 0.513726, 0.886275, 1)
+theme_override_colors/font_pressed_color = Color(0.160784, 0.513726, 0.886275, 1)
+theme_override_colors/font_color = Color(0.160784, 0.513726, 0.886275, 1)
+theme_override_fonts/font = ExtResource("1_es7gd")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/focus = SubResource("StyleBoxEmpty_dxqny")
+theme_override_styles/hover = SubResource("StyleBoxTexture_g3xw4")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_g3xw4")
+theme_override_styles/normal = SubResource("StyleBoxTexture_g3xw4")
+text = "EQUIP"
+
+[node name="ButtonScaleComponent" parent="EquipButton" instance=ExtResource("6_earsv")]
+
+[node name="NotNowButton" type="Button" parent="."]
+custom_minimum_size = Vector2(211, 52)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -105.0
+offset_top = 184.0
+offset_right = 106.0
+offset_bottom = 236.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_es7gd")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/focus = SubResource("StyleBoxEmpty_dxqny")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_kenab")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_2r8gs")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_8nc45")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_le3at")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_m5tsu")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_kktty")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_7nb6l")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_atgia")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_54fy5")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_j7bsd")
+text = "NOT NOW"
+
+[node name="ButtonScaleComponent" parent="NotNowButton" instance=ExtResource("6_earsv")]
+
+[connection signal="pressed" from="EquipButton" to="." method="_on_equip_button_pressed"]
+[connection signal="pressed" from="NotNowButton" to="." method="_on_not_now_button_pressed"]

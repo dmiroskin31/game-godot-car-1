@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://crdbx7en43d44"]
+
+[ext_resource type="Script" path="res://assets/scripts/components/shadow_component.gd" id="1_s7ix2"]
+
+[node name="ShadowComponent" type="Sprite2D"]
+modulate = Color(0, 0, 0, 0.588235)
+top_level = true
+z_index = -1
+script = ExtResource("1_s7ix2")

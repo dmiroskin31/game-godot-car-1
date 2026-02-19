@@ -1,0 +1,184 @@
+[gd_scene load_steps=23 format=3 uid="uid://d3a5tp8frlpjh"]
+
+[ext_resource type="Script" path="res://assets/scripts/ui/buttons/car_skin_button.gd" id="1_0h64c"]
+[ext_resource type="Texture2D" uid="uid://ba4r2vbfv7aw1" path="res://assets/sprites/ui_atlas.png" id="2_sollj"]
+[ext_resource type="FontFile" uid="uid://bbd3nlcysowp0" path="res://assets/fonts/fredoka_semibold.ttf" id="8_ube24"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ci1p"]
+atlas = ExtResource("2_sollj")
+region = Rect2(384, 77, 116, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_krrys"]
+atlas = ExtResource("2_sollj")
+region = Rect2(0, 157, 116, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_68xo8"]
+atlas = ExtResource("2_sollj")
+region = Rect2(256, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_js5wn"]
+atlas = ExtResource("2_sollj")
+region = Rect2(0, 32, 72, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7yjge"]
+atlas = ExtResource("2_sollj")
+region = Rect2(291, 1, 32, 22)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oascv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmsv0"]
+atlas = ExtResource("2_sollj")
+region = Rect2(348, 0, 24, 24)
+
+[sub_resource type="LabelSettings" id="LabelSettings_s2t17"]
+font = ExtResource("8_ube24")
+font_size = 24
+outline_size = 7
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3x60u"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1l8ms"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w1m0q"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d53bj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lf82m"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i6soa"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lwn4y"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fnaia"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1rqi3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jrodt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_10n34"]
+
+[node name="CarSkinButton" type="Control" groups=["SkinButtons"]]
+custom_minimum_size = Vector2(116, 80)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 116.0
+offset_bottom = 80.0
+pivot_offset = Vector2(58, 34)
+script = ExtResource("1_0h64c")
+
+[node name="Visual" type="Control" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(116, 80)
+anchors_preset = 0
+offset_right = 116.0
+offset_bottom = 80.0
+pivot_offset = Vector2(58, 34)
+
+[node name="Background" type="TextureRect" parent="Visual"]
+custom_minimum_size = Vector2(116, 80)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.009
+anchor_bottom = 1.0
+offset_right = -1.04399
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_6ci1p")
+
+[node name="CarSpritePivot" type="Control" parent="Visual"]
+anchors_preset = 0
+offset_left = 58.0
+offset_top = 34.0
+offset_right = 58.0
+offset_bottom = 34.0
+
+[node name="CarSprite" type="Sprite2D" parent="Visual/CarSpritePivot"]
+unique_name_in_owner = true
+
+[node name="LockState" type="Control" parent="Visual"]
+unique_name_in_owner = true
+anchors_preset = 0
+
+[node name="Background" type="TextureRect" parent="Visual/LockState"]
+modulate = Color(1, 1, 1, 0.313726)
+custom_minimum_size = Vector2(116, 80)
+layout_mode = 0
+offset_right = 116.0
+offset_bottom = 80.0
+texture = SubResource("AtlasTexture_krrys")
+
+[node name="LockIcon" type="TextureRect" parent="Visual/LockState"]
+layout_mode = 0
+offset_left = 91.0
+offset_top = 8.0
+offset_right = 107.0
+offset_bottom = 24.0
+texture = SubResource("AtlasTexture_68xo8")
+
+[node name="AdPrice" type="TextureRect" parent="Visual"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 22.0
+offset_top = 53.0
+offset_right = 95.0
+offset_bottom = 90.0
+texture = SubResource("AtlasTexture_js5wn")
+
+[node name="AdIcon" type="TextureRect" parent="Visual/AdPrice"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 4.0
+offset_right = 58.0
+offset_bottom = 31.0
+scale = Vector2(0.855, 0.855)
+texture = SubResource("AtlasTexture_7yjge")
+
+[node name="StarPrice" type="PanelContainer" parent="Visual"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 23.0
+offset_top = 51.0
+offset_right = 93.0
+offset_bottom = 81.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_oascv")
+
+[node name="PriceContainer" type="HBoxContainer" parent="Visual/StarPrice"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+
+[node name="StarIcon" type="TextureRect" parent="Visual/StarPrice/PriceContainer"]
+layout_mode = 2
+texture = SubResource("AtlasTexture_gmsv0")
+stretch_mode = 3
+
+[node name="PriceLabel" type="Label" parent="Visual/StarPrice/PriceContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "999"
+label_settings = SubResource("LabelSettings_s2t17")
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Button" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+offset_right = 116.0
+offset_bottom = 89.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3x60u")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_1l8ms")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_w1m0q")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_d53bj")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_lf82m")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_i6soa")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_lwn4y")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_fnaia")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1rqi3")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_jrodt")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_10n34")
+metadata/_edit_lock_ = true
+
+[connection signal="mouse_entered" from="Button" to="." method="_on_button_mouse_entered"]
+[connection signal="mouse_exited" from="Button" to="." method="_on_button_mouse_exited"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

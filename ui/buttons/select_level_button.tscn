@@ -1,0 +1,43 @@
+[gd_scene load_steps=10 format=3 uid="uid://b3aqmalydhiow"]
+
+[ext_resource type="Texture2D" uid="uid://ba4r2vbfv7aw1" path="res://assets/sprites/ui_atlas.png" id="1_qdipx"]
+[ext_resource type="Script" path="res://assets/scripts/ui/buttons/select_level_button.gd" id="3_36x6v"]
+[ext_resource type="PackedScene" uid="uid://cla1wjefiwdit" path="res://scenes/components/button_scale_component.tscn" id="3_dlbx4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wxkwy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_86m8f"]
+atlas = ExtResource("1_qdipx")
+region = Rect2(211, 77, 66, 66)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dws6q"]
+content_margin_bottom = 6.0
+texture = SubResource("AtlasTexture_86m8f")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rla0n"]
+content_margin_bottom = 6.0
+texture = SubResource("AtlasTexture_86m8f")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jbsrv"]
+content_margin_bottom = 6.0
+texture = SubResource("AtlasTexture_86m8f")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e4f0o"]
+atlas = ExtResource("1_qdipx")
+region = Rect2(120, 32, 42, 42)
+
+[node name="SelectLevelButton" type="Button"]
+custom_minimum_size = Vector2(64, 64)
+offset_right = 8.0
+offset_bottom = 8.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_wxkwy")
+theme_override_styles/hover = SubResource("StyleBoxTexture_dws6q")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_rla0n")
+theme_override_styles/normal = SubResource("StyleBoxTexture_jbsrv")
+icon = SubResource("AtlasTexture_e4f0o")
+icon_alignment = 1
+script = ExtResource("3_36x6v")
+
+[node name="ButtonScaleComponent" parent="." instance=ExtResource("3_dlbx4")]
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

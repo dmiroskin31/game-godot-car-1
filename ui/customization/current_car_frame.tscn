@@ -1,0 +1,85 @@
+[gd_scene load_steps=8 format=3 uid="uid://cf2sx33apna42"]
+
+[ext_resource type="Script" path="res://assets/scripts/ui/current_car_frame.gd" id="1_8hgao"]
+[ext_resource type="Texture2D" uid="uid://ba4r2vbfv7aw1" path="res://assets/sprites/ui_atlas.png" id="2_eey4c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cg2iy"]
+atlas = ExtResource("2_eey4c")
+region = Rect2(1, 473, 210, 134)
+
+[sub_resource type="ImageTexture" id="ImageTexture_e72c8"]
+
+[sub_resource type="Animation" id="Animation_dvf2y"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CarSpritePivot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_de2ym"]
+resource_name = "idle"
+length = 10.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CarSpritePivot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.28319]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7fa8a"]
+_data = {
+"RESET": SubResource("Animation_dvf2y"),
+"idle": SubResource("Animation_de2ym")
+}
+
+[node name="CurrentCarFrame" type="Control"]
+custom_minimum_size = Vector2(212, 135)
+layout_mode = 3
+anchor_right = 0.166
+anchor_bottom = 0.187
+offset_right = -0.480011
+offset_bottom = 0.360001
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8hgao")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 212.0
+offset_bottom = 135.0
+texture = SubResource("AtlasTexture_cg2iy")
+stretch_mode = 3
+
+[node name="CarSpritePivot" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 106.0
+offset_top = 62.0
+offset_right = 106.0
+offset_bottom = 62.0
+
+[node name="CarSprite" type="Sprite2D" parent="CarSpritePivot"]
+unique_name_in_owner = true
+texture = SubResource("ImageTexture_e72c8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_7fa8a")
+}
+autoplay = "idle"

@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://dy465xm8apkas"]
+
+[ext_resource type="Script" path="res://assets/scripts/ui/car_stats.gd" id="1_5e3v3"]
+[ext_resource type="FontFile" uid="uid://bbd3nlcysowp0" path="res://assets/fonts/fredoka_semibold.ttf" id="1_muhie"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3ou1v"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7i0gf"]
+font = ExtResource("1_muhie")
+font_size = 40
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[node name="CarStats" type="PanelContainer"]
+custom_minimum_size = Vector2(211, 51)
+anchors_preset = -1
+anchor_right = 0.165
+anchor_bottom = 0.071
+offset_right = -0.200012
+offset_bottom = -0.120003
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_3ou1v")
+script = ExtResource("1_5e3v3")
+
+[node name="CarName" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+text = "SEDAN"
+label_settings = SubResource("LabelSettings_7i0gf")

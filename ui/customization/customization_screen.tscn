@@ -1,0 +1,295 @@
+[gd_scene load_steps=33 format=3 uid="uid://ceqjbutnct6ok"]
+
+[ext_resource type="Shader" path="res://assets/shaders/infinite_scroll_texture.gdshader" id="1_7k4gl"]
+[ext_resource type="FontFile" uid="uid://bbd3nlcysowp0" path="res://assets/fonts/fredoka_semibold.ttf" id="2_cvy7l"]
+[ext_resource type="Texture2D" uid="uid://bv6rpwa0d3sqf" path="res://assets/sprites/car_pattern.png" id="2_pov0i"]
+[ext_resource type="Script" path="res://assets/scripts/components/dynamic_background.gd" id="3_hmaw3"]
+[ext_resource type="PackedScene" uid="uid://d3a5tp8frlpjh" path="res://scenes/ui/customization/car_skin_button.tscn" id="4_ap675"]
+[ext_resource type="Script" path="res://assets/scripts/ui/stars_counter.gd" id="4_k1p33"]
+[ext_resource type="Texture2D" uid="uid://ba4r2vbfv7aw1" path="res://assets/sprites/ui_atlas.png" id="5_5o2qb"]
+[ext_resource type="PackedScene" uid="uid://dy465xm8apkas" path="res://scenes/ui/customization/car_stats.tscn" id="5_ey682"]
+[ext_resource type="PackedScene" uid="uid://cf2sx33apna42" path="res://scenes/ui/customization/current_car_frame.tscn" id="6_j8gf5"]
+[ext_resource type="PackedScene" uid="uid://b67w230aietcv" path="res://scenes/ui/buttons/play_button.tscn" id="7_tycbv"]
+[ext_resource type="Texture2D" uid="uid://dtait1ti72tc3" path="res://assets/sprites/cars_atlas.png" id="8_v865j"]
+[ext_resource type="Script" path="res://assets/scripts/components/unlocked_vfx.gd" id="12_xgvhh"]
+[ext_resource type="PackedScene" uid="uid://daqixajavfkif" path="res://scenes/components/confetti_particles.tscn" id="13_1mj0a"]
+[ext_resource type="AudioStream" uid="uid://dbu2ig431pa0u" path="res://assets/audio/finish.ogg" id="14_gf15p"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p6dmb"]
+shader = ExtResource("1_7k4gl")
+shader_parameter/scroll_speed = 0.018
+shader_parameter/angle_degrees = 45.0
+shader_parameter/repeat_x = 4.0
+shader_parameter/repeat_y = 2.3
+shader_parameter/row_offset = 0.0
+shader_parameter/color_modifier = Color(0.0352941, 0.443137, 0.498039, 1)
+shader_parameter/texture_to_scroll = ExtResource("2_pov0i")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_fpoiw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hmybq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_d6sky"]
+font = ExtResource("2_cvy7l")
+font_size = 64
+outline_size = 16
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2nlow"]
+font = ExtResource("2_cvy7l")
+font_size = 40
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slcrh"]
+atlas = ExtResource("5_5o2qb")
+region = Rect2(205, 32, 43, 43)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ty72n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pwntm"]
+atlas = ExtResource("8_v865j")
+region = Rect2(0, 35, 62, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tlwuh"]
+atlas = ExtResource("8_v865j")
+region = Rect2(62, 35, 58, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ck5al"]
+atlas = ExtResource("8_v865j")
+region = Rect2(126, 70, 49, 37)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jad1t"]
+atlas = ExtResource("8_v865j")
+region = Rect2(140, 0, 66, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u52tf"]
+atlas = ExtResource("8_v865j")
+region = Rect2(0, 70, 64, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hax2r"]
+atlas = ExtResource("8_v865j")
+region = Rect2(64, 70, 62, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4v8cl"]
+atlas = ExtResource("8_v865j")
+region = Rect2(76, 0, 64, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_djird"]
+atlas = ExtResource("8_v865j")
+region = Rect2(0, 0, 76, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ul7jp"]
+atlas = ExtResource("8_v865j")
+region = Rect2(178, 35, 60, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1k3el"]
+atlas = ExtResource("8_v865j")
+region = Rect2(175, 70, 66, 37)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_250t2"]
+
+[node name="CustomizationScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Background" type="TextureRect" parent="CanvasLayer"]
+material = SubResource("ShaderMaterial_p6dmb")
+custom_minimum_size = Vector2(1280, 720)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("CanvasTexture_fpoiw")
+script = ExtResource("3_hmaw3")
+
+[node name="Header" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -569.0
+offset_top = -322.0
+offset_right = -129.0
+offset_bottom = -178.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_hmybq")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Header"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HeaderLabel" type="Label" parent="Header/VBoxContainer"]
+layout_mode = 2
+text = "CAR COLLECTION"
+label_settings = SubResource("LabelSettings_d6sky")
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Header/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TotalStarsLabel" type="Label" parent="Header/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "TOTAL"
+label_settings = SubResource("LabelSettings_2nlow")
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Header/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+texture = SubResource("AtlasTexture_slcrh")
+stretch_mode = 3
+
+[node name="TotalStarsCounter" type="Label" parent="Header/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "999 / 999"
+label_settings = SubResource("LabelSettings_2nlow")
+vertical_alignment = 1
+script = ExtResource("4_k1p33")
+
+[node name="Cars" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -555.0
+offset_top = -122.0
+offset_right = 217.0
+offset_bottom = 283.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ty72n")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Cars"]
+layout_mode = 2
+theme_override_constants/separation = 48
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Cars/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 48
+
+[node name="CarSkinButton" parent="Cars/VBoxContainer/HBoxContainer" instance=ExtResource("4_ap675")]
+layout_mode = 2
+car_id = "main_car.tscn"
+preview_texture = SubResource("AtlasTexture_pwntm")
+
+[node name="CarSkinButton2" parent="Cars/VBoxContainer/HBoxContainer" instance=ExtResource("4_ap675")]
+layout_mode = 2
+car_id = "sport_car.tscn"
+preview_texture = SubResource("AtlasTexture_tlwuh")
+
+[node name="CarSkinButton3" parent="Cars/VBoxContainer/HBoxContainer" instance=ExtResource("4_ap675")]
+layout_mode = 2
+car_id = "bug_car.tscn"
+preview_texture = SubResource("AtlasTexture_ck5al")
+
+[node name="CarSkinButton4" parent="Cars/VBoxContainer/HBoxContainer" instance=ExtResource("4_ap675")]
+layout_mode = 2
+car_id = "bullet_car.tscn"
+preview_texture = SubResource("AtlasTexture_jad1t")
+
+[node name="CarSkinButton5" parent="Cars/VBoxContainer/HBoxContainer" instance=ExtResource("4_ap675")]
+layout_mode = 2
+car_id = "street_car.tscn"
+preview_texture = SubResource("AtlasTexture_u52tf")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Cars/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 48
+
+[node name="CarSkinButton7" parent="Cars/VBoxContainer/HBoxContainer2" instance=ExtResource("4_ap675")]
+layout_mode = 2
+car_id = "taxi_car.tscn"
+preview_texture = SubResource("AtlasTexture_hax2r")
+
+[node name="CarSkinButton2" parent="Cars/VBoxContainer/HBoxContainer2" instance=ExtResource("4_ap675")]
+layout_mode = 2
+car_id = "pickup_car.tscn"
+preview_texture = SubResource("AtlasTexture_4v8cl")
+
+[node name="CarSkinButton6" parent="Cars/VBoxContainer/HBoxContainer2" instance=ExtResource("4_ap675")]
+layout_mode = 2
+car_id = "limo_car.tscn"
+preview_texture = SubResource("AtlasTexture_djird")
+
+[node name="CarSkinButton4" parent="Cars/VBoxContainer/HBoxContainer2" instance=ExtResource("4_ap675")]
+layout_mode = 2
+car_id = "sportgt_car.tscn"
+preview_texture = SubResource("AtlasTexture_ul7jp")
+
+[node name="CarSkinButton5" parent="Cars/VBoxContainer/HBoxContainer2" instance=ExtResource("4_ap675")]
+layout_mode = 2
+car_id = "formula_car.tscn"
+preview_texture = SubResource("AtlasTexture_1k3el")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Cars/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 48
+
+[node name="CurrentCar" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 320.0
+offset_top = -210.0
+offset_right = 532.0
+offset_bottom = 147.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_250t2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CurrentCar"]
+layout_mode = 2
+alignment = 2
+
+[node name="CarStats" parent="CurrentCar/VBoxContainer" instance=ExtResource("5_ey682")]
+layout_mode = 2
+
+[node name="CurrentCarFrame" parent="CurrentCar/VBoxContainer" instance=ExtResource("6_j8gf5")]
+layout_mode = 2
+
+[node name="UnlockedVFX" type="Node2D" parent="CurrentCar/VBoxContainer/CurrentCarFrame"]
+position = Vector2(-960, -237)
+script = ExtResource("12_xgvhh")
+
+[node name="ConfettiParticles" parent="CurrentCar/VBoxContainer/CurrentCarFrame/UnlockedVFX" instance=ExtResource("13_1mj0a")]
+position = Vector2(1067, 300)
+
+[node name="ConfettiParticles2" parent="CurrentCar/VBoxContainer/CurrentCarFrame/UnlockedVFX" instance=ExtResource("13_1mj0a")]
+position = Vector2(1067, 300)
+color = Color(0.913725, 0.0470588, 0.337255, 1)
+
+[node name="ConfettiParticles3" parent="CurrentCar/VBoxContainer/CurrentCarFrame/UnlockedVFX" instance=ExtResource("13_1mj0a")]
+position = Vector2(1067, 300)
+color = Color(0, 0.905882, 0.494118, 1)
+
+[node name="ConfettiParticles4" parent="CurrentCar/VBoxContainer/CurrentCarFrame/UnlockedVFX" instance=ExtResource("13_1mj0a")]
+position = Vector2(1067, 300)
+color = Color(0.054902, 0.713726, 0.929412, 1)
+
+[node name="UnlockedSound" type="AudioStreamPlayer" parent="CurrentCar/VBoxContainer/CurrentCarFrame/UnlockedVFX"]
+stream = ExtResource("14_gf15p")
+bus = &"Sound"
+
+[node name="MarginContainer" type="MarginContainer" parent="CurrentCar/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 26
+
+[node name="PlayButton" parent="CurrentCar/VBoxContainer" instance=ExtResource("7_tycbv")]
+layout_mode = 2

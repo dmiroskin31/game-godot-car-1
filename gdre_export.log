@@ -1,0 +1,36 @@
+GDRE Tools v2.4.0
+Windows 10.0.19045, AMD Radeon(TM) Graphics, vulkan
+Opening file: C:/Users/Pozit/Documents/Pirate/Sex Toys/OZON-планирование/Игры Яндекс/GODOT/Cursor Drifter 1.2.0 [universal].apk
+Loaded 96 imported files
+Detected Engine Version: 4.3.0.stable
+Detected Bytecode Revision: 4.3.0-stable (77af6ca)
+Extracted 329 files, no errors detected!
+Recreating plugin configs...
+Saved project config.
+
+
+********************************EXPORT REPORT********************************
+
+Totals:                                 
+Decompiled scripts:                     57
+Failed scripts:                         0
+Imported resources for export session:  96
+Successfully converted:                 96
+Lossy:                                  0
+Rewrote metadata:                       39
+Non-importable conversions:             0
+Not converted:                          0
+Failed conversions:                     0
+-------------
+
+
+
+------------------------------------------------------------------------------------
+
+Use Godot editor version 4.3.0.stable to edit the project.
+Note: the project may be using a custom version of Godot. Detection for this has not been implemented yet.
+If you find that you have many non-import errors upon opening the project 
+(i.e. scripts or shaders have many errors), use the original game's binary as the export template.
+
+*******************************************************************************
+

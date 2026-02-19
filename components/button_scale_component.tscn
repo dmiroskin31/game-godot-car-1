@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cla1wjefiwdit"]
+
+[ext_resource type="Script" path="res://assets/scripts/components/button_scale_component.gd" id="1_qb802"]
+
+[node name="ButtonScaleComponent" type="Node"]
+script = ExtResource("1_qb802")

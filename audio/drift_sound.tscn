@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://0jb54tpu3x1c"]
+
+[ext_resource type="AudioStream" uid="uid://cbd2nksyb2i4v" path="res://assets/audio/tire_screech_0.ogg" id="1_7uhda"]
+[ext_resource type="Script" path="res://assets/scripts/audio/drift_sound.gd" id="2_8ydm0"]
+
+[node name="DriftSound" type="AudioStreamPlayer"]
+stream = ExtResource("1_7uhda")
+volume_db = -20.0
+bus = &"Sound"
+parameters/looping = true
+script = ExtResource("2_8ydm0")
+min_pitch = 0.4
+max_pitch = 0.6

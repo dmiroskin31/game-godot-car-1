@@ -1,0 +1,44 @@
+[gd_scene load_steps=10 format=3 uid="uid://b67w230aietcv"]
+
+[ext_resource type="Script" path="res://assets/scripts/ui/buttons/play_button.gd" id="1_cp0m0"]
+[ext_resource type="FontFile" uid="uid://bbd3nlcysowp0" path="res://assets/fonts/fredoka_semibold.ttf" id="1_m6iku"]
+[ext_resource type="Texture2D" uid="uid://ba4r2vbfv7aw1" path="res://assets/sprites/ui_atlas.png" id="2_epaug"]
+[ext_resource type="PackedScene" uid="uid://cla1wjefiwdit" path="res://scenes/components/button_scale_component.tscn" id="4_qvq3t"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dxqny"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4j3i"]
+atlas = ExtResource("2_epaug")
+region = Rect2(250, 241, 210, 100)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_im3jw"]
+texture = SubResource("AtlasTexture_d4j3i")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_41vax"]
+texture = SubResource("AtlasTexture_d4j3i")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1cpc0"]
+texture = SubResource("AtlasTexture_d4j3i")
+
+[node name="PlayButton" type="Button"]
+custom_minimum_size = Vector2(211, 101)
+anchors_preset = -1
+anchor_right = 0.165
+anchor_bottom = 0.14
+offset_right = -203.2
+offset_bottom = -92.8
+theme_override_colors/font_hover_color = Color(0.160784, 0.513726, 0.886275, 1)
+theme_override_colors/font_pressed_color = Color(0.160784, 0.513726, 0.886275, 1)
+theme_override_colors/font_color = Color(0.160784, 0.513726, 0.886275, 1)
+theme_override_fonts/font = ExtResource("1_m6iku")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/focus = SubResource("StyleBoxEmpty_dxqny")
+theme_override_styles/hover = SubResource("StyleBoxTexture_im3jw")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_41vax")
+theme_override_styles/normal = SubResource("StyleBoxTexture_1cpc0")
+text = "PLAY"
+script = ExtResource("1_cp0m0")
+
+[node name="ButtonScaleComponent" parent="." instance=ExtResource("4_qvq3t")]
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

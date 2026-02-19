@@ -1,0 +1,290 @@
+[gd_scene load_steps=25 format=3 uid="uid://bxcqfvdtc33y4"]
+
+[ext_resource type="PackedScene" uid="uid://c2ub23qfx6wyy" path="res://scenes/ui/buttons/restart_button.tscn" id="1_14shn"]
+[ext_resource type="Script" path="res://assets/scripts/ui/hud.gd" id="1_onqqb"]
+[ext_resource type="FontFile" uid="uid://bbd3nlcysowp0" path="res://assets/fonts/fredoka_semibold.ttf" id="2_53rqv"]
+[ext_resource type="Script" path="res://assets/scripts/ui/level_timer.gd" id="2_sbtap"]
+[ext_resource type="LabelSettings" uid="uid://cka2xpvw4h12r" path="res://resources/default_font_theme.tres" id="3_jah0g"]
+[ext_resource type="PackedScene" uid="uid://bdt6t5umso5v2" path="res://scenes/ui/buttons/sound_button.tscn" id="3_vbhax"]
+[ext_resource type="PackedScene" uid="uid://dsp438wnqt7f6" path="res://scenes/ui/buttons/cars_button.tscn" id="5_inw4b"]
+[ext_resource type="Script" path="res://assets/scripts/ui/objectives_panel.gd" id="5_ixswd"]
+[ext_resource type="PackedScene" uid="uid://b3aqmalydhiow" path="res://scenes/ui/buttons/select_level_button.tscn" id="6_1mpio"]
+[ext_resource type="Texture2D" uid="uid://ba4r2vbfv7aw1" path="res://assets/sprites/ui_atlas.png" id="11_k3lxr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q8uv6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f7x1j"]
+
+[sub_resource type="Theme" id="Theme_o18t0"]
+default_font = ExtResource("2_53rqv")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qlihl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r3aqm"]
+atlas = ExtResource("11_k3lxr")
+region = Rect2(324, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tjkyw"]
+atlas = ExtResource("11_k3lxr")
+region = Rect2(324, 0, 24, 24)
+
+[sub_resource type="LabelSettings" id="LabelSettings_vajo4"]
+font = ExtResource("2_53rqv")
+font_size = 24
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o68r8"]
+atlas = ExtResource("11_k3lxr")
+region = Rect2(348, 0, 24, 24)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3k6ru"]
+font = ExtResource("2_53rqv")
+font_size = 24
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_rvkbq"]
+font = ExtResource("2_53rqv")
+font_size = 24
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_s2423"]
+font = ExtResource("2_53rqv")
+font_size = 24
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_govtt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Timers:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_vg10j"]
+resource_name = "hide_time"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Timers:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_d8tba"]
+_data = {
+"RESET": SubResource("Animation_govtt"),
+"hide_time": SubResource("Animation_vg10j")
+}
+
+[node name="HUD" type="Control"]
+layout_mode = 3
+anchor_left = 0.031
+anchor_top = 0.049
+anchor_right = 0.969
+anchor_bottom = 0.137
+offset_left = 0.32
+offset_top = -0.280003
+offset_right = -0.320068
+offset_bottom = 0.359993
+grow_horizontal = 0
+script = ExtResource("1_onqqb")
+
+[node name="ButtonsPanel" type="PanelContainer" parent="."]
+layout_direction = 3
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.033
+anchor_top = -0.621
+anchor_right = -0.033
+anchor_bottom = -0.621
+offset_left = 46.5999
+offset_top = 47.744
+offset_right = 398.6
+offset_bottom = 111.744
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_q8uv6")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ButtonsPanel"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 32
+alignment = 2
+
+[node name="RestartButton" parent="ButtonsPanel/HBoxContainer" instance=ExtResource("1_14shn")]
+layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f7x1j")
+
+[node name="SoundButton" parent="ButtonsPanel/HBoxContainer" instance=ExtResource("3_vbhax")]
+layout_mode = 2
+
+[node name="SelectLevelButton" parent="ButtonsPanel/HBoxContainer" instance=ExtResource("6_1mpio")]
+layout_mode = 2
+
+[node name="CarsButton" parent="ButtonsPanel/HBoxContainer" instance=ExtResource("5_inw4b")]
+layout_mode = 2
+
+[node name="Timers" type="Control" parent="."]
+layout_direction = 2
+layout_mode = 1
+anchor_left = -0.033
+anchor_top = -0.644
+anchor_right = -0.033
+anchor_bottom = -0.644
+offset_left = 39.6
+offset_top = 41.216
+offset_right = 79.6
+offset_bottom = 81.216
+
+[node name="LevelTimeLabel" type="Label" parent="Timers"]
+layout_mode = 1
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 206.0
+offset_bottom = 68.0
+size_flags_vertical = 1
+theme = SubResource("Theme_o18t0")
+text = "00:00:00"
+label_settings = ExtResource("3_jah0g")
+vertical_alignment = 1
+script = ExtResource("2_sbtap")
+
+[node name="ObjectivesPanel" type="PanelContainer" parent="Timers"]
+layout_mode = 1
+offset_left = 8.0
+offset_top = 59.0
+offset_right = 151.0
+offset_bottom = 158.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_qlihl")
+script = ExtResource("5_ixswd")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Timers/ObjectivesPanel"]
+layout_mode = 2
+theme_override_constants/separation = -2
+
+[node name="TimePlatinum" type="HBoxContainer" parent="Timers/ObjectivesPanel/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_constants/separation = 5
+
+[node name="StarShadow" type="TextureRect" parent="Timers/ObjectivesPanel/VBoxContainer/TimePlatinum"]
+self_modulate = Color(0, 0, 0, 0.470588)
+layout_mode = 2
+texture = SubResource("AtlasTexture_r3aqm")
+stretch_mode = 5
+
+[node name="StarPlatinum" type="TextureRect" parent="Timers/ObjectivesPanel/VBoxContainer/TimePlatinum/StarShadow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 0
+offset_top = 3.0
+offset_right = 24.0
+offset_bottom = 27.0
+texture = SubResource("AtlasTexture_tjkyw")
+stretch_mode = 5
+
+[node name="PlatinumTimeLabel" type="Label" parent="Timers/ObjectivesPanel/VBoxContainer/TimePlatinum"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "00:00:00"
+label_settings = SubResource("LabelSettings_vajo4")
+
+[node name="TimeGold" type="HBoxContainer" parent="Timers/ObjectivesPanel/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_constants/separation = 5
+
+[node name="StarShadow" type="TextureRect" parent="Timers/ObjectivesPanel/VBoxContainer/TimeGold"]
+self_modulate = Color(0, 0, 0, 0.470588)
+layout_mode = 2
+texture = SubResource("AtlasTexture_o68r8")
+stretch_mode = 5
+
+[node name="StarGold" type="TextureRect" parent="Timers/ObjectivesPanel/VBoxContainer/TimeGold/StarShadow"]
+unique_name_in_owner = true
+layout_mode = 2
+offset_top = 3.0
+offset_right = 24.0
+offset_bottom = 27.0
+texture = SubResource("AtlasTexture_o68r8")
+stretch_mode = 5
+
+[node name="GoldTimeLabel" type="Label" parent="Timers/ObjectivesPanel/VBoxContainer/TimeGold"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "00:00:00"
+label_settings = SubResource("LabelSettings_3k6ru")
+
+[node name="TimeSilver" type="HBoxContainer" parent="Timers/ObjectivesPanel/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+
+[node name="StarShadow" type="TextureRect" parent="Timers/ObjectivesPanel/VBoxContainer/TimeSilver"]
+self_modulate = Color(0, 0, 0, 0.470588)
+layout_mode = 2
+texture = SubResource("AtlasTexture_o68r8")
+stretch_mode = 5
+
+[node name="StarSilver" type="TextureRect" parent="Timers/ObjectivesPanel/VBoxContainer/TimeSilver/StarShadow"]
+unique_name_in_owner = true
+layout_mode = 2
+offset_top = 3.0
+offset_right = 24.0
+offset_bottom = 27.0
+texture = SubResource("AtlasTexture_o68r8")
+stretch_mode = 5
+
+[node name="SilverTimeLabel" type="Label" parent="Timers/ObjectivesPanel/VBoxContainer/TimeSilver"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "00:00:00"
+label_settings = SubResource("LabelSettings_rvkbq")
+
+[node name="TimeBronze" type="HBoxContainer" parent="Timers/ObjectivesPanel/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+
+[node name="StarShadow" type="TextureRect" parent="Timers/ObjectivesPanel/VBoxContainer/TimeBronze"]
+self_modulate = Color(0, 0, 0, 0.470588)
+layout_mode = 2
+texture = SubResource("AtlasTexture_o68r8")
+stretch_mode = 5
+
+[node name="StarBronze" type="TextureRect" parent="Timers/ObjectivesPanel/VBoxContainer/TimeBronze/StarShadow"]
+unique_name_in_owner = true
+layout_mode = 2
+offset_top = 3.0
+offset_right = 24.0
+offset_bottom = 27.0
+texture = SubResource("AtlasTexture_o68r8")
+stretch_mode = 5
+
+[node name="BronzeTimeLabel" type="Label" parent="Timers/ObjectivesPanel/VBoxContainer/TimeBronze"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "00:00:00"
+label_settings = SubResource("LabelSettings_s2423")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries = {
+"": SubResource("AnimationLibrary_d8tba")
+}

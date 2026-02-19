@@ -1,0 +1,41 @@
+[gd_scene load_steps=10 format=3 uid="uid://dsp438wnqt7f6"]
+
+[ext_resource type="Texture2D" uid="uid://ba4r2vbfv7aw1" path="res://assets/sprites/ui_atlas.png" id="1_lkani"]
+[ext_resource type="Script" path="res://assets/scripts/ui/buttons/cars_button.gd" id="3_8elwi"]
+[ext_resource type="PackedScene" uid="uid://cla1wjefiwdit" path="res://scenes/components/button_scale_component.tscn" id="4_7pvk7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4m1g3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_86m8f"]
+atlas = ExtResource("1_lkani")
+region = Rect2(211, 77, 66, 66)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_50hmb"]
+content_margin_bottom = 6.0
+texture = SubResource("AtlasTexture_86m8f")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o0dba"]
+content_margin_bottom = 6.0
+texture = SubResource("AtlasTexture_86m8f")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tbuex"]
+content_margin_bottom = 6.0
+texture = SubResource("AtlasTexture_86m8f")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1l2ci"]
+atlas = ExtResource("1_lkani")
+region = Rect2(72, 32, 48, 36)
+
+[node name="CarsButton" type="Button"]
+custom_minimum_size = Vector2(64, 64)
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4m1g3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_50hmb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_o0dba")
+theme_override_styles/normal = SubResource("StyleBoxTexture_tbuex")
+icon = SubResource("AtlasTexture_1l2ci")
+icon_alignment = 1
+script = ExtResource("3_8elwi")
+
+[node name="ButtonScaleComponent" parent="." instance=ExtResource("4_7pvk7")]
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

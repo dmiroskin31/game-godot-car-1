@@ -1,0 +1,38 @@
+[gd_scene load_steps=8 format=3 uid="uid://c4ufo4gydm5jr"]
+
+[ext_resource type="PackedScene" uid="uid://ce631sc3u5b58" path="res://scenes/tilemap/road_tile_map_layer.tscn" id="1_hle2g"]
+[ext_resource type="PackedScene" uid="uid://due476v30eb5c" path="res://scenes/tilemap/shadow_tile_map_layer.tscn" id="2_esesg"]
+[ext_resource type="TileSet" uid="uid://cdlvvuw0dfd0f" path="res://resources/road_tileset.tres" id="2_xe2h1"]
+[ext_resource type="Shader" path="res://assets/shaders/infinite_scroll_texture.gdshader" id="4_d2hxk"]
+[ext_resource type="Texture2D" uid="uid://cybxeli1n678m" path="res://assets/sprites/square_pattern.png" id="5_cvopt"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4yaf7"]
+shader = ExtResource("4_d2hxk")
+shader_parameter/scroll_speed = 0.0
+shader_parameter/angle_degrees = 0.0
+shader_parameter/repeat_x = 20.0
+shader_parameter/repeat_y = 20.0
+shader_parameter/row_offset = 0.0
+shader_parameter/color_modifier = Color(0.182, 0.480567, 0.52, 1)
+shader_parameter/texture_to_scroll = ExtResource("5_cvopt")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_dhg22"]
+
+[node name="TileMap" type="Node2D"]
+
+[node name="RoadTileMapLayer" parent="." instance=ExtResource("1_hle2g")]
+tile_set = ExtResource("2_xe2h1")
+
+[node name="ShadowTileMapLayer" parent="." instance=ExtResource("2_esesg")]
+tile_set = ExtResource("2_xe2h1")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(2048, 2048)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+material = SubResource("ShaderMaterial_4yaf7")
+scale = Vector2(2048, 2048)
+texture = SubResource("CanvasTexture_dhg22")
+centered = false

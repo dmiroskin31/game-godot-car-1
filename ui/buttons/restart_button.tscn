@@ -1,0 +1,79 @@
+[gd_scene load_steps=12 format=3 uid="uid://c2ub23qfx6wyy"]
+
+[ext_resource type="Texture2D" uid="uid://ba4r2vbfv7aw1" path="res://assets/sprites/ui_atlas.png" id="1_ryj10"]
+[ext_resource type="Script" path="res://assets/scripts/ui/buttons/restart_button.gd" id="2_u110c"]
+[ext_resource type="Script" path="res://assets/scripts/ui/platform_tooltip.gd" id="4_1nhjn"]
+[ext_resource type="FontFile" uid="uid://bbd3nlcysowp0" path="res://assets/fonts/fredoka_semibold.ttf" id="4_etgwn"]
+[ext_resource type="PackedScene" uid="uid://cla1wjefiwdit" path="res://scenes/components/button_scale_component.tscn" id="4_i2drb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8h27f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_86m8f"]
+atlas = ExtResource("1_ryj10")
+region = Rect2(211, 77, 66, 66)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lj2xy"]
+content_margin_bottom = 6.0
+texture = SubResource("AtlasTexture_86m8f")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vdjpm"]
+atlas = ExtResource("1_ryj10")
+region = Rect2(345, 32, 48, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oae85"]
+atlas = ExtResource("1_ryj10")
+region = Rect2(260, 871, 28, 28)
+
+[sub_resource type="LabelSettings" id="LabelSettings_gqr46"]
+font = ExtResource("4_etgwn")
+font_size = 24
+font_color = Color(0.160784, 0.513726, 0.886275, 1)
+outline_color = Color(0, 0, 0, 1)
+
+[node name="RestartButton" type="Button"]
+custom_minimum_size = Vector2(64, 64)
+offset_right = 48.0
+offset_bottom = 54.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_8h27f")
+theme_override_styles/hover = SubResource("StyleBoxTexture_lj2xy")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_lj2xy")
+theme_override_styles/normal = SubResource("StyleBoxTexture_lj2xy")
+icon = SubResource("AtlasTexture_vdjpm")
+icon_alignment = 1
+script = ExtResource("2_u110c")
+
+[node name="ButtonScaleComponent" parent="." instance=ExtResource("4_i2drb")]
+
+[node name="Tooltip" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.875
+anchor_top = 0.859
+anchor_right = 0.875
+anchor_bottom = 0.859
+offset_left = -14.0
+offset_top = -13.976
+offset_right = 14.0
+offset_bottom = 14.024
+texture = SubResource("AtlasTexture_oae85")
+expand_mode = 1
+script = ExtResource("4_1nhjn")
+
+[node name="Label" type="Label" parent="Tooltip"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -6.0
+offset_top = -15.0
+offset_right = 6.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "R"
+label_settings = SubResource("LabelSettings_gqr46")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
